@@ -11,11 +11,16 @@
   --bone-far:rgba(242,239,231,.34);
   --hair:rgba(242,239,231,.13);
   --hair-soft:rgba(242,239,231,.07);
+  --on-accent:#07070A;          /* ink that sits on the accent fill */
+  --arrow-bg:rgba(12,12,14,.5);
+  --pv-frame:#000;
+  --shot-edge:rgba(255,255,255,.13);
 
   /* Body rides on the system face (Galib does the same — no font tax, no generic
      web-font tell). The character lives in the display + the margin voice. */
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --disp:"Bricolage Grotesque",var(--sans);
+  --mast:"Bodoni Moda",Georgia,"Times New Roman",serif;
   --note:"Newsreader",Georgia,"Times New Roman",serif;
   --deva:"Tiro Devanagari Hindi",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -23,6 +28,22 @@
   --gut:clamp(18px,5.2vw,84px);
   --max:1180px;
   --ease:cubic-bezier(.22,.61,.36,1);
+
+  /* one scale, used instead of inventing a number every time */
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+}
+
+html{color-scheme:dark}
+[data-theme="light"]{
+  --bone:#191512;
+  --bone-dim:rgba(25,21,18,.68);
+  --bone-far:rgba(25,21,18,.42);
+  --hair:rgba(25,21,18,.17);
+  --hair-soft:rgba(25,21,18,.08);
+  --on-accent:#FCFAF5;
+  --arrow-bg:rgba(255,255,255,.72);
+  --pv-frame:#C9C3B6;
+  --shot-edge:rgba(25,21,18,.14);
 }
 
 /* page darks */
@@ -55,10 +76,12 @@ body{
   font-feature-settings:"cv11","ss01";
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
   overflow-x:hidden;
+  transition:background-color .5s var(--ease),color .5s var(--ease);
 }
 img,svg,canvas{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent,--bone);color:#000}
+::selection{background:var(--accent);color:var(--on-accent)}
+button{font:inherit}
 
 /* ---------- texture: film grain, so flat black never bands ---------- */
 .grain{
@@ -84,6 +107,20 @@ a{color:inherit;text-decoration:none}
 .hud .live{display:inline-flex;align-items:center;gap:8px;color:var(--bone-dim)}
 .hud .live b{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2.6s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* The world turns half a circle. One gesture, no icon set, no emoji. */
+.theme{
+  display:grid;place-items:center;width:30px;height:30px;padding:0;
+  background:none;border:0;cursor:pointer;color:var(--bone-far);
+  transition:color .35s var(--ease)}
+.theme:hover,.theme:focus-visible{color:var(--accent);outline:none}
+.dial{
+  position:relative;width:15px;height:15px;border-radius:50%;
+  border:1px solid currentColor;overflow:hidden;
+  transition:transform .8s var(--ease),box-shadow .5s}
+.dial::after{content:"";position:absolute;inset:0;background:currentColor;transform:translateX(-50%)}
+.theme:hover .dial{box-shadow:0 0 14px -2px var(--accent)}
+[data-theme="light"] .dial{transform:rotate(180deg)}
 
 /* ---------- type ---------- */
 .kick{
@@ -142,7 +179,7 @@ section{position:relative}
   padding:var(--pad);
   font-family:var(--mono);font-size:11.5px;font-weight:500;
   letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
-  color:#07070A;background:var(--accent);
+  color:var(--on-accent);background:var(--accent);
   border:0;cursor:pointer;position:relative;
   transition:transform .28s var(--ease),box-shadow .28s var(--ease),background .2s;
   box-shadow:0 0 0 rgba(0,0,0,0);
@@ -161,7 +198,7 @@ section{position:relative}
 
 /* the download stays reachable: pinned in the HUD on a pointer, under the thumb on a phone */
 .hud-right{display:flex;align-items:center;gap:22px}
-.hud .hud-dl{color:#07070A}
+.hud .hud-dl{color:var(--on-accent)}
 .hud .hud-dl:hover{background:var(--accent-hot)}
 @media (max-width:900px){.hud .hud-dl{display:none}}
 
@@ -224,7 +261,7 @@ section{position:relative}
   transition:transform .78s var(--ease),opacity .6s var(--ease),filter .6s,box-shadow .8s;
 }
 .pv-slide figure{
-  position:relative;overflow:hidden;background:#000;border-radius:16px;
+  position:relative;overflow:hidden;background:var(--pv-frame);border-radius:16px;
   border:1px solid var(--hair);box-shadow:0 24px 60px -34px rgba(0,0,0,.9);
 }
 .pv-slide img{
@@ -242,11 +279,11 @@ section{position:relative}
   position:absolute;top:50%;translate:0 -50%;z-index:4;
   width:44px;height:44px;display:grid;place-items:center;
   font-family:var(--sans);font-size:17px;line-height:1;
-  color:var(--bone-dim);background:rgba(12,12,14,.5);border:1px solid var(--hair);
+  color:var(--bone-dim);background:var(--arrow-bg);border:1px solid var(--hair);
   border-radius:50%;cursor:pointer;backdrop-filter:blur(9px) saturate(150%);
   transition:color .3s,border-color .3s,background .3s,transform .3s var(--ease);
 }
-.pv-arrow:hover{color:#07070A;background:var(--accent);border-color:var(--accent);transform:scale(1.07)}
+.pv-arrow:hover{color:var(--on-accent);background:var(--accent);border-color:var(--accent);transform:scale(1.07)}
 .pv-arrow:disabled{opacity:.2;cursor:default}
 .pv-arrow.prev{left:clamp(10px,3.4vw,54px)}
 .pv-arrow.next{right:clamp(10px,3.4vw,54px)}
@@ -300,7 +337,12 @@ section{position:relative}
   .sheet .row{grid-template-columns:1fr;gap:4px}
   .hud{font-size:9.5px;letter-spacing:.16em;padding:11px var(--gut)}
   .hud-right{gap:14px}
+  /* a thumb cannot reach two buttons side by side: one press per row */
+  .cta{flex-direction:column;align-items:stretch;gap:10px;max-width:300px;margin-inline:auto}
+  .cta .dl{justify-content:center}
 }
+/* below this the HUD has room for the name and the dial, nothing else */
+@media (max-width:560px){.hud-right a{display:none}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -314,20 +356,15 @@ section{position:relative}
     radial-gradient(90% 60% at 50% -10%,rgba(200,169,126,.09),transparent 70%),
     #0A0A0A;
 }
-.gate{padding:clamp(130px,22vh,250px) 0 clamp(44px,6vw,84px);position:relative}
+.gate{padding:clamp(120px,20vh,230px) 0 clamp(40px,6vw,80px);position:relative;text-align:center}
+.gate .wrap{display:grid;justify-items:center}
+/* the masthead is set in a didone, not the grotesque: a nameplate, not a headline */
 .wordmark{
-  display:flex;align-items:flex-end;gap:clamp(14px,3vw,40px);
-  margin:clamp(24px,3.4vh,44px) 0 clamp(26px,3.6vh,48px);
-  font-family:var(--disp);font-weight:800;font-stretch:76%;
-  font-size:clamp(54px,13.5vw,178px);line-height:.84;letter-spacing:-.055em;
-}
-.wordmark span{color:var(--bone)}
-.wordmark i{
-  font-family:var(--deva);font-style:normal;font-size:.42em;letter-spacing:0;
-  color:var(--accent);line-height:1;padding-bottom:.28em;
-  text-shadow:0 0 26px rgba(200,169,126,.5);
-}
-.gate .lede{max-width:44ch}
+  margin:clamp(22px,3.2vh,40px) 0 clamp(24px,3.4vh,44px);
+  font-family:var(--mast);font-weight:700;font-variation-settings:"opsz" 96;
+  font-size:clamp(46px,11.2vw,150px);line-height:.9;
+  letter-spacing:.055em;text-indent:.055em}
+.gate .lede{max-width:40ch;margin-inline:auto}
 
 /* Two doors. Each one carries a name, one line, one press — nothing else. */
 .doors{padding:clamp(30px,5vw,72px) 0 clamp(34px,5vw,64px)}
@@ -357,24 +394,18 @@ section{position:relative}
 .door-art{display:grid;justify-items:center;align-content:end;
   gap:clamp(12px,1.6vh,20px);z-index:2}
 .door-shot{height:clamp(188px,26vh,262px);width:auto;border-radius:20px;
-  border:1px solid rgba(255,255,255,.13);
+  border:1px solid var(--shot-edge);
   box-shadow:0 46px 86px -40px rgba(0,0,0,.95);
   filter:saturate(.9) brightness(.94);
   transition:transform .8s var(--ease),filter .6s var(--ease)}
 .door:hover .door-shot{transform:translateY(-7px);filter:none}
-.door-fly,.door-lotus{color:var(--ac);opacity:.55;pointer-events:none;
+.door-fly,.door-deva{color:var(--ac);opacity:.55;pointer-events:none;
   filter:drop-shadow(0 0 13px var(--ac));
   transition:opacity .6s,transform .8s var(--ease)}
 .door-fly{width:54px}
-.door-lotus{width:66px}
+.door-deva{font-family:var(--deva);font-size:clamp(42px,4.6vw,60px);line-height:1}
 .door:hover .door-fly{opacity:1;transform:translateY(-10px) rotate(-5deg)}
-.door:hover .door-lotus{opacity:1;transform:scale(1.06)}
-.door-lotus .petal{fill:none;stroke:currentColor;stroke-width:1.5}
-.door-lotus .core{fill:var(--ac-hot,#fff)}
-.door-lotus .halo{fill:currentColor;opacity:.2;filter:blur(7px)}
-.door-lotus .breathe{transform-box:fill-box;transform-origin:50% 100%}
-.door-music .breathe{animation:breathe 6s ease-in-out infinite alternate}
-@keyframes breathe{from{transform:scale(.985)}to{transform:scale(1.025)}}
+.door:hover .door-deva{opacity:1;transform:scale(1.07)}
 
 .door-aham{--ac:#BFD2F2;--ac-hot:#F4F8FF}
 .door-aham .door-sky{background:
@@ -404,8 +435,7 @@ section{position:relative}
   .door{min-height:clamp(330px,44vh,430px)}
 }
 @media (max-width:640px){
-  .wordmark{flex-direction:column;align-items:flex-start;gap:4px}
-  .wordmark i{font-size:.3em;padding-bottom:0}
+  .wordmark{font-size:clamp(40px,13vw,78px);letter-spacing:.04em;text-indent:.04em}
   .door{grid-template-columns:1fr;padding:26px 22px 28px;min-height:320px}
   .door-art{position:absolute;right:-11%;top:50%;translate:0 -50%;opacity:.36;z-index:1}
   .door-shot{height:clamp(190px,27vh,240px)}

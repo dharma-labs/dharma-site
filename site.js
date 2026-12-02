@@ -2,6 +2,24 @@
    Nothing here reaches the network. */
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* light / dark. The head script already picked the theme before first paint;
+     this only wires the dial and keeps the label honest. */
+  var btns = document.querySelectorAll('.theme');
+  function label(){
+    var next = root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+    btns.forEach(function(b){ b.setAttribute('aria-label', next); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem('dharma-theme', next); } catch (e) {}
+      label();
+    });
+  });
+  label();
 
   /* reveal on scroll */
   var rv = document.querySelectorAll('.rv');

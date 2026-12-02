@@ -1,0 +1,134 @@
+/* DHARMA — the second theme.
+   Light is not dark inverted. Each page keeps one memory of what it is: AHAM
+   becomes the cold hour before sunrise, AHAM Music becomes a pond in morning
+   light, the gate becomes paper on a desk. Every ambient surface is restated
+   here, after the page styles, so the dark system stays readable on its own. */
+
+html[data-theme="light"]{color-scheme:light}
+
+/* ---------- shared chrome ---------- */
+html[data-theme="light"] .grain{opacity:.03;mix-blend-mode:multiply}
+html[data-theme="light"] .hud{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0))}
+html[data-theme="light"] .dl.ghost{box-shadow:inset 0 0 0 1px var(--hair)}
+html[data-theme="light"] .pv-slide{filter:none}
+html[data-theme="light"] .pv-slide figure{box-shadow:0 24px 60px -34px rgba(70,55,30,.5)}
+html[data-theme="light"] .pv-slide.is-on figure{
+  box-shadow:0 40px 90px -30px rgba(70,55,30,.5),0 0 0 1px var(--hair),0 0 60px -20px var(--accent)}
+html[data-theme="light"] .thumb{box-shadow:0 20px 50px -18px rgba(70,55,30,.4)}
+html[data-theme="light"] .foot{border-top-color:var(--hair)}
+
+/* ---------- AHAM: the cold hour before sunrise ---------- */
+html[data-theme="light"] .page-aham{
+  --bg:#E8EDF6;
+  --panel:rgba(20,30,50,.045);
+  --accent:#3F5688;
+  --accent-hot:#2C4270;
+  --accent-deep:#8FA3CE;
+}
+html[data-theme="light"] .page-aham .sky{
+  background:
+    radial-gradient(120% 78% at 50% 108%,rgba(63,86,136,.20) 0%,rgba(63,86,136,.08) 30%,transparent 62%),
+    radial-gradient(70% 46% at 72% 10%,rgba(255,255,255,.95),transparent 70%),
+    linear-gradient(180deg,#FBFCFE 0%,#F1F4FA 40%,#E6EBF5 74%,#DDE4F0 100%);
+}
+/* the night sky is gone; the ridges are the only depth left, so they are lit
+   from behind instead of cut out of black */
+html[data-theme="light"] .stars{display:none}
+html[data-theme="light"] .ridge.far path{fill:#D6DEED}
+html[data-theme="light"] .ridge.mid path{fill:#C4CFE2}
+html[data-theme="light"] .ridge.near path{fill:#AEBDD8}
+html[data-theme="light"] .ridge.far{opacity:.9}
+html[data-theme="light"] .ridge.mid{opacity:.95}
+html[data-theme="light"] .mist{background:linear-gradient(180deg,transparent,rgba(255,255,255,.85) 45%,transparent)}
+html[data-theme="light"] .motes i{background:radial-gradient(circle,#FFFFFF,rgba(63,86,136,.30) 58%,transparent)}
+html[data-theme="light"] .bfly{
+  filter:drop-shadow(0 4px 10px rgba(44,66,112,.34)) drop-shadow(0 0 30px rgba(63,86,136,.18))}
+/* on a dawn sky the insect reads as shade, not as a filled silhouette */
+html[data-theme="light"] .bfly .wing{opacity:.6}
+html[data-theme="light"] .bfly .body{fill:var(--accent-hot)}
+html[data-theme="light"] .page-aham .flight .stage{
+  background:linear-gradient(180deg,#F2F5FB 0%,#E8EDF6 46%,#DFE6F2 100%)}
+html[data-theme="light"] .page-aham .veil{
+  background:radial-gradient(64% 48% at 50% 50%,transparent 40%,rgba(255,255,255,.6) 100%)}
+html[data-theme="light"] .page-aham .trail-ghost{stroke:rgba(20,30,50,.22)}
+html[data-theme="light"] #trailGrad stop:first-child{stop-color:#8FA3CE;stop-opacity:.25}
+html[data-theme="light"] #trailGrad stop:last-child{stop-color:#22365F}
+html[data-theme="light"] .page-aham .act h3,
+html[data-theme="light"] .page-aham .act p{
+  text-shadow:0 0 16px rgba(246,249,253,.96),0 0 40px rgba(246,249,253,.85)}
+html[data-theme="light"] .page-aham .get::before{
+  background:radial-gradient(52% 60% at 16% 26%,rgba(63,86,136,.10),transparent 70%)}
+
+/* ---------- AHAM Music: a pond in morning light ---------- */
+html[data-theme="light"] .page-music{
+  --bg:#F1EADF;
+  --panel:rgba(40,26,16,.045);
+  --accent:#A8512A;
+  --accent-hot:#8A4020;
+  --accent-deep:#D89A76;
+}
+html[data-theme="light"] .page-music .universe{
+  background:
+    radial-gradient(64% 40% at 50% 96%,rgba(168,81,42,.20),rgba(168,81,42,.06) 42%,transparent 70%),
+    radial-gradient(44% 30% at 82% 14%,rgba(255,255,255,.95),transparent 72%),
+    linear-gradient(180deg,#FDFBF7 0%,#F8F2E8 38%,#F1E7D9 68%,#E9DECD 100%);
+}
+/* the aurora becomes a low sun haze, the water becomes a pale mirror */
+html[data-theme="light"] .band{
+  background:linear-gradient(100deg,transparent,rgba(255,224,186,.75) 28%,rgba(198,222,214,.55) 52%,rgba(255,255,255,.4) 70%,transparent);
+  filter:blur(38px)}
+html[data-theme="light"] .water::before{
+  background:
+    radial-gradient(60% 90% at 50% 0%,rgba(168,81,42,.16),transparent 66%),
+    linear-gradient(180deg,rgba(255,255,255,.35),#E2D5C1 78%)}
+html[data-theme="light"] .water::after{
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 1px,transparent 1px 11px);opacity:.6}
+html[data-theme="light"] .bank svg{filter:drop-shadow(0 6px 14px rgba(120,58,24,.26))}
+html[data-theme="light"] .petal-motes i{background:radial-gradient(circle,#FFFFFF,rgba(168,81,42,.35) 58%,transparent)}
+html[data-theme="light"] .mark{
+  text-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent),
+              0 0 46px color-mix(in srgb,var(--accent) 14%,transparent)}
+html[data-theme="light"] .page-music .flight .stage{
+  background:linear-gradient(180deg,#F8F3EA 0%,#F1E8DB 44%,#E9DECD 100%)}
+html[data-theme="light"] .page-music .bankglow{
+  background:radial-gradient(58% 100% at 26% 108%,rgba(168,81,42,.14),transparent 68%)}
+html[data-theme="light"] .page-music .trail-ghost{stroke:rgba(60,34,16,.20)}
+html[data-theme="light"] #riverGrad stop:first-child{stop-color:#D89A76;stop-opacity:.3}
+html[data-theme="light"] #riverGrad stop:last-child{stop-color:#7A3A1C}
+html[data-theme="light"] .drifter .core{
+  background:radial-gradient(circle,#FFFFFF 0 26%,rgba(168,81,42,.95) 42%,rgba(168,81,42,.4) 64%,transparent 80%);
+  filter:drop-shadow(0 0 8px rgba(168,81,42,.55)) drop-shadow(0 0 26px rgba(168,81,42,.28))}
+html[data-theme="light"] .drifter::before{background:radial-gradient(circle,rgba(168,81,42,.16),transparent 58%)}
+html[data-theme="light"] .page-music .act h3,
+html[data-theme="light"] .page-music .act p{
+  text-shadow:0 0 16px rgba(250,247,241,.96),0 0 40px rgba(250,247,241,.85)}
+html[data-theme="light"] .page-music .get::before{
+  background:radial-gradient(46% 56% at 84% 20%,rgba(168,81,42,.10),transparent 70%)}
+
+/* ---------- the gate: paper on a desk ---------- */
+html[data-theme="light"] .page-home{
+  --bg:#F2EFE6;
+  --panel:rgba(30,24,16,.04);
+  --accent:#8A652F;
+  --accent-hot:#6E4F22;
+  background:
+    radial-gradient(circle,rgba(30,24,16,.075) 1px,transparent 1.2px) 0 0/28px 28px,
+    radial-gradient(90% 60% at 50% -10%,rgba(138,101,47,.12),transparent 70%),
+    #F2EFE6;
+}
+/* the didone nameplate loses its hairlines against paper, so it is set at the top of the range */
+html[data-theme="light"] .wordmark{font-weight:900}
+html[data-theme="light"] .door:hover{
+  border-color:rgba(30,24,16,.24);
+  box-shadow:0 44px 96px -58px rgba(60,45,20,.5),0 0 90px -58px var(--ac)}
+html[data-theme="light"] .door-shot{filter:none;box-shadow:0 40px 80px -44px rgba(60,45,20,.5)}
+html[data-theme="light"] .door-fly,
+html[data-theme="light"] .door-deva{filter:drop-shadow(0 3px 9px var(--ac));opacity:.7}
+html[data-theme="light"] .door-aham{--ac:#3F5688;--ac-hot:#2C4270}
+html[data-theme="light"] .door-aham .door-sky{background:
+  radial-gradient(90% 70% at 20% 100%,rgba(63,86,136,.16),transparent 62%),
+  linear-gradient(170deg,#EFF3F9,#E4EAF4 60%,#DAE2F0)}
+html[data-theme="light"] .door-music{--ac:#A8512A;--ac-hot:#8A4020}
+html[data-theme="light"] .door-music .door-sky{background:
+  radial-gradient(90% 70% at 80% 100%,rgba(168,81,42,.16),transparent 62%),
+  linear-gradient(170deg,#F8F0E4,#F1E6D6 60%,#EADFCC)}
