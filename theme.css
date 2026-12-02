@@ -122,15 +122,26 @@ html[data-theme="light"] .page-home{
   background:#C6CFDD;
 }
 /* the sheet has to separate from the desk or the whole metaphor is lost;
-   paper reads as paper only against a darker table */
+   paper reads as paper only against a darker table, and its top edge catches
+   the window light instead of the lamp */
 html[data-theme="light"] .desk{
   background:
     radial-gradient(circle,rgba(24,36,60,.07) 1px,transparent 1.2px) 0 0/28px 28px,
-    radial-gradient(88% 54% at 14% 4%,rgba(47,93,168,.13),transparent 68%),
+    radial-gradient(64% 34% at 50% -4%,rgba(47,93,168,.10),transparent 64%),
+    radial-gradient(88% 54% at 14% 6%,rgba(47,93,168,.13),transparent 68%),
     radial-gradient(76% 52% at 92% 96%,rgba(47,93,168,.08),transparent 70%),
-    linear-gradient(180deg,#FDFEFF 0%,#F5F8FC 46%,#EDF2F9 100%);
-  box-shadow:0 0 0 1px rgba(24,36,60,.14),0 50px 130px -70px rgba(24,36,60,.5);
+    linear-gradient(180deg,#FDFEFF 0%,#F5F8FC 42%,#EDF2F9 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 0 0 1px rgba(24,36,60,.14),
+    0 26px 60px -44px rgba(24,36,60,.45),
+    0 90px 170px -90px rgba(24,36,60,.5);
 }
+/* the two voices on paper: the Hindi keeps its ink, the English loses the glow */
+html[data-theme="light"] .about-en p{color:rgba(18,20,26,.72)}
+html[data-theme="light"] .about-hi p{color:rgba(18,20,26,.76)}
+html[data-theme="light"] .about-hi .hi-close,
+html[data-theme="light"] .about-en .about-claim{color:var(--accent-deep)}
 /* dot-matrix needs mass or the dots merge into grey on paper */
 html[data-theme="light"] .wordmark{font-weight:900;text-shadow:0 0 22px rgba(47,93,168,.22)}
 html[data-theme="light"] .door:hover{

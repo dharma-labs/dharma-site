@@ -357,7 +357,7 @@ section{position:relative}
 
 /* ---------- footer ---------- */
 .foot{
-  border-top:1px solid var(--hair);margin-top:clamp(80px,12vw,170px);
+  border-top:1px solid var(--hair);margin-top:clamp(60px,9vw,120px);
   padding:44px 0 60px;display:flex;flex-wrap:wrap;gap:26px 40px;
   justify-content:space-between;align-items:flex-start;
 }
@@ -392,21 +392,28 @@ section{position:relative}
 }
 
 /* ================= HOME — the gate ================= */
-/* The black of the page is the desk. Everything you read sits on one rounded
-   sheet of glass lying on it, lit from two corners. */
+/* The black of the page is the desk. Everything you read sits on one sheet of
+   glass lying on it: the sheet starts below the HUD, floats with a gap on all
+   four sides, and is lit from the top edge as if a lamp sits above it. */
 .page-home{background:#030407}
 .desk{
   position:relative;z-index:1;
-  width:min(1240px,100% - 24px);margin:0 auto;
-  border-radius:0 0 var(--r3) var(--r3);overflow:hidden;
+  width:min(1200px,100% - clamp(28px,12vw,248px));
+  margin:clamp(64px,9vh,92px) auto clamp(24px,4vh,44px);
+  border-radius:var(--r3);overflow:hidden;
   background:
     radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/28px 28px,
-    radial-gradient(88% 54% at 14% 4%,rgba(var(--accent-rgb),.20),transparent 68%),
+    radial-gradient(64% 34% at 50% -4%,rgba(var(--accent-rgb),.17),transparent 64%),
+    radial-gradient(88% 54% at 14% 6%,rgba(var(--accent-rgb),.20),transparent 68%),
     radial-gradient(76% 52% at 92% 96%,rgba(var(--accent-rgb),.12),transparent 70%),
-    linear-gradient(180deg,#0A0F1C 0%,#070A14 46%,#05070E 100%);
-  box-shadow:0 0 0 1px var(--hair),0 60px 160px -70px rgba(var(--accent-rgb),.35);
+    linear-gradient(180deg,#0C1220 0%,#080C16 42%,#05070E 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 0 0 1px var(--hair),
+    0 34px 90px -50px rgba(var(--accent-rgb),.30),
+    0 90px 180px -90px rgba(0,0,0,.9);
 }
-.gate{padding:clamp(120px,20vh,220px) 0 clamp(40px,6vw,80px);position:relative;text-align:center}
+.gate{padding:clamp(72px,11vh,130px) 0 clamp(40px,6vw,80px);position:relative;text-align:center}
 .gate .wrap{display:grid;justify-items:center}
 /* the nameplate is a dot-matrix sign, not a headline: nothing else on the site uses it */
 .wordmark{
@@ -422,7 +429,10 @@ section{position:relative}
 .gate-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:var(--s4)}
 .gate-meta{margin-top:var(--s3);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--bone-far)}
 @media (max-width:760px){
-  .desk{width:100%;margin:0}
+  /* on a phone the sheet keeps a visible gap on all four sides too — the
+     desk metaphor is the design, and edge-to-edge would erase it */
+  .desk{width:calc(100% - 20px);margin:64px auto 16px;border-radius:var(--r2)}
+  .gate{padding-top:clamp(56px,13vh,86px)}
   .gate-cta{flex-direction:column;align-items:stretch;gap:10px;max-width:320px;width:100%}
   .gate-cta .dl{justify-content:center}
   .gate-meta{font-size:10px;letter-spacing:.03em}
@@ -497,6 +507,73 @@ section{position:relative}
 .same-rows p:last-child{border-bottom:0}
 .same-rows s{text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--accent);opacity:.8}
 .same-links{margin-top:34px}
+
+/* ---------- who we are ---------- */
+/* The one place on the site that argues instead of describes, so it is the one
+   place that speaks in a book face. Two columns because there are two voices
+   making the same argument — English states it, Hindi sings it. The rule
+   between them is a thread, not a card border. */
+.about{padding:clamp(64px,9vw,120px) 0 clamp(20px,3vw,40px);scroll-margin-top:90px}
+.about .kick{margin-bottom:14px}
+.about-title{
+  font-family:var(--disp);font-weight:700;font-stretch:88%;
+  font-size:clamp(34px,5.2vw,64px);line-height:1;letter-spacing:-.04em;color:var(--bone);
+}
+.about-cols{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(30px,4.4vw,70px);margin-top:clamp(34px,4.4vw,58px)}
+.about-en{max-width:56ch}
+.about-en h3{
+  margin:var(--s5) 0 var(--s2);
+  font-family:var(--disp);font-weight:600;font-stretch:94%;
+  /* the dotted nameplate only resolves above ~34px; below that Doto reads as
+     a struck-through smudge, so this line is sized for the face, not the copy */
+  font-size:clamp(26px,2.5vw,38px);line-height:1.16;letter-spacing:-.028em;color:var(--bone);
+  text-wrap:balance;
+}
+.about-en h3:first-child{margin-top:0}
+.about-en p{
+  margin-bottom:var(--s2);
+  font-family:var(--note);font-weight:380;
+  font-size:clamp(16.5px,1.2vw,19px);line-height:1.68;color:var(--bone-dim);
+}
+.about-en p b{font-weight:600;color:var(--bone)}
+.about-en .about-claim{
+  font-style:italic;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--accent-hot);
+}
+.about-en .about-line{font-family:var(--sans);font-weight:600;font-size:16px;
+  letter-spacing:-.012em;color:var(--bone);margin-top:var(--s3)}
+.about-en .about-close{font-family:var(--sans);font-size:16.5px;margin-top:var(--s2)}
+
+.about-hi{position:relative;padding-left:clamp(26px,3vw,52px)}
+.about-hi::before{
+  content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(90deg,transparent,var(--hair-lit),transparent);
+}
+.about-hi h3{
+  margin-bottom:var(--s3);
+  font-family:var(--deva);font-size:clamp(22px,2vw,29px);line-height:1.4;color:var(--bone);
+}
+.about-hi p{
+  margin-bottom:var(--s2);
+  font-family:var(--deva);font-size:clamp(16.5px,1.25vw,19.5px);
+  line-height:1.92;color:var(--bone-dim);
+}
+/* Tiro Devanagari has no bold, so the closing couplet is set brighter and
+   larger instead of synthesised — weight would break the letterforms */
+.about-hi .hi-close{color:var(--accent-hot);line-height:1.8;margin-bottom:0}
+.about-hi .hi-close+.hi-close{margin-top:var(--s2)}
+/* the signature inside the poem is Latin letters in a Devanagari line, so it
+   borrows the grotesque rather than the dot face, which would fail at 19px */
+.about-hi .hi-latin{font-family:var(--disp);font-weight:600;letter-spacing:.01em}
+
+@media (max-width:860px){
+  .about-cols{grid-template-columns:1fr;gap:clamp(40px,7vw,56px)}
+  .about-en{max-width:none}
+  /* the thread turns horizontal so the two voices still meet at a seam */
+  .about-hi{padding-left:0;padding-top:clamp(30px,6vw,44px)}
+  .about-hi::before{left:2px;right:2px;top:0;bottom:auto;width:auto;height:1px;
+    background:linear-gradient(180deg,transparent,var(--hair-lit),transparent)}
+}
 
 @media (max-width:860px){
   .door-lot{grid-template-columns:1fr}
