@@ -67,13 +67,17 @@
   .world{padding-bottom:clamp(130px,20vh,180px)}
   .world-copy .display{font-size:clamp(40px,12.4vw,64px)}
   .world-copy .lede{font-size:15.5px;margin-top:var(--s2);max-width:30ch}
-  .world-copy .cta{margin-top:var(--s3)}
+  /* thumb-first: both presses become full-width bars, stacked, so the
+     download never sits below the fold on a phone */
+  .world-copy .cta{margin-top:var(--s3);flex-direction:column;align-items:stretch;
+    width:min(340px,100%);margin-inline:auto}
+  .world-copy .cta .dl{justify-content:center}
 }
 
 .scrollcue{
   position:absolute;left:50%;translate:-50% 0;bottom:clamp(34px,6vh,62px);z-index:8;
   display:flex;flex-direction:column;align-items:center;gap:12px;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-far);
 }
 .scrollcue i{width:1px;height:64px;background:linear-gradient(180deg,var(--hair),transparent);position:relative;overflow:hidden}
 .scrollcue i::after{content:"";position:absolute;top:-40%;left:0;width:1px;height:40%;background:var(--accent);animation:cue 2.4s var(--ease) infinite}
@@ -115,7 +119,7 @@
   transition:opacity .8s var(--ease),transform .8s var(--ease);
 }
 .act.on{opacity:1;transform:none}
-.act .n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);opacity:.8}
+.act .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);opacity:.85}
 .act h3{font-family:var(--disp);font-weight:600;font-stretch:92%;letter-spacing:-.028em;
   font-size:clamp(24px,2.7vw,36px);line-height:1.05;margin:12px 0 12px;
   text-shadow:0 0 22px rgba(6,7,12,.95),0 0 48px rgba(6,7,12,.72)}
@@ -150,7 +154,7 @@
 /* ============ screens, straight under the world ============ */
 .screens{padding:clamp(44px,6vw,84px) 0 clamp(40px,6vw,80px)}
 .screens .head{display:grid;justify-items:center;gap:var(--s2);text-align:center;margin-bottom:var(--s3)}
-.hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-far);display:flex;align-items:center;gap:10px}
+.hint{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-far);display:flex;align-items:center;gap:10px}
 .hint i{width:26px;height:1px;background:var(--accent);opacity:.6}
 
 /* ============ 5. what it does ============ */
@@ -164,5 +168,5 @@
 .tick li.no s{color:var(--bone-far);opacity:.6}
 .tick li b{font-family:var(--disp);font-weight:600;font-stretch:96%;letter-spacing:-.018em;color:var(--bone);display:block;font-size:16.5px;line-height:1.2}
 .tick li em{font-style:normal;display:block;color:var(--bone-dim);font-size:14px;line-height:1.55}
-.blocklabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far);margin-bottom:20px;display:block}
+.blocklabel{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-far);margin-bottom:20px;display:block}
 .blocklabel.hot{color:var(--accent)}

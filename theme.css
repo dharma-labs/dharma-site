@@ -8,13 +8,18 @@ html[data-theme="light"]{color-scheme:light}
 
 /* ---------- shared chrome ---------- */
 html[data-theme="light"] .grain{opacity:.03;mix-blend-mode:multiply}
-html[data-theme="light"] .hud{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0))}
-html[data-theme="light"] .dl.ghost{box-shadow:inset 0 0 0 1px var(--hair)}
+html[data-theme="light"] .dl{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 14px 34px -16px rgba(var(--accent-rgb),.7)}
+html[data-theme="light"] .door .dl{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 14px 34px -16px rgba(var(--ac-rgb),.6)}
+html[data-theme="light"] .dl.ghost{box-shadow:0 0 0 1px var(--hair)}
+html[data-theme="light"] .glass,
+html[data-theme="light"] .sheet,
+html[data-theme="light"] .flist,
+html[data-theme="light"] .same-rows{box-shadow:0 0 0 1px var(--hair),0 18px 40px -34px rgba(40,50,70,.5)}
 html[data-theme="light"] .pv-slide{filter:none}
-html[data-theme="light"] .pv-slide figure{box-shadow:0 24px 60px -34px rgba(70,55,30,.5)}
+html[data-theme="light"] .pv-slide figure{box-shadow:0 0 0 1px var(--hair),0 24px 60px -34px rgba(40,50,70,.5)}
 html[data-theme="light"] .pv-slide.is-on figure{
-  box-shadow:0 40px 90px -30px rgba(70,55,30,.5),0 0 0 1px var(--hair),0 0 60px -20px var(--accent)}
-html[data-theme="light"] .thumb{box-shadow:0 20px 50px -18px rgba(70,55,30,.4)}
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.5),0 40px 90px -30px rgba(40,50,70,.5),0 0 70px -22px rgba(var(--accent-rgb),.4)}
+html[data-theme="light"] .thumb{box-shadow:0 0 0 1px var(--hair),0 24px 54px -22px rgba(40,50,70,.55)}
 html[data-theme="light"] .foot{border-top-color:var(--hair)}
 
 /* ---------- AHAM: the cold hour before sunrise ---------- */
@@ -24,6 +29,7 @@ html[data-theme="light"] .page-aham{
   --accent:#3F5688;
   --accent-hot:#2C4270;
   --accent-deep:#8FA3CE;
+  --accent-rgb:63,86,136;
 }
 html[data-theme="light"] .page-aham .sky{
   background:
@@ -66,6 +72,7 @@ html[data-theme="light"] .page-music{
   --accent:#A8512A;
   --accent-hot:#8A4020;
   --accent-deep:#D89A76;
+  --accent-rgb:168,81,42;
 }
 html[data-theme="light"] .page-music .universe{
   background:
@@ -105,30 +112,37 @@ html[data-theme="light"] .page-music .act p{
 html[data-theme="light"] .page-music .get::before{
   background:radial-gradient(46% 56% at 84% 20%,rgba(168,81,42,.10),transparent 70%)}
 
-/* ---------- the gate: paper on a desk ---------- */
+/* ---------- the gate: a lit sheet on a dark desk ---------- */
 html[data-theme="light"] .page-home{
-  --bg:#F2EFE6;
-  --panel:rgba(30,24,16,.04);
-  --accent:#8A652F;
-  --accent-hot:#6E4F22;
-  background:
-    radial-gradient(circle,rgba(30,24,16,.075) 1px,transparent 1.2px) 0 0/28px 28px,
-    radial-gradient(90% 60% at 50% -10%,rgba(138,101,47,.12),transparent 70%),
-    #F2EFE6;
+  --bg:#EDF1F8;
+  --panel:rgba(24,36,60,.04);
+  --accent:#2F5DA8;
+  --accent-hot:#1E4788;
+  --accent-rgb:47,93,168;
+  background:#C6CFDD;
 }
-/* the didone nameplate loses its hairlines against paper, so it is set at the top of the range */
-html[data-theme="light"] .wordmark{font-weight:900}
+/* the sheet has to separate from the desk or the whole metaphor is lost;
+   paper reads as paper only against a darker table */
+html[data-theme="light"] .desk{
+  background:
+    radial-gradient(circle,rgba(24,36,60,.07) 1px,transparent 1.2px) 0 0/28px 28px,
+    radial-gradient(88% 54% at 14% 4%,rgba(47,93,168,.13),transparent 68%),
+    radial-gradient(76% 52% at 92% 96%,rgba(47,93,168,.08),transparent 70%),
+    linear-gradient(180deg,#FDFEFF 0%,#F5F8FC 46%,#EDF2F9 100%);
+  box-shadow:0 0 0 1px rgba(24,36,60,.14),0 50px 130px -70px rgba(24,36,60,.5);
+}
+/* dot-matrix needs mass or the dots merge into grey on paper */
+html[data-theme="light"] .wordmark{font-weight:900;text-shadow:0 0 22px rgba(47,93,168,.22)}
 html[data-theme="light"] .door:hover{
-  border-color:rgba(30,24,16,.24);
-  box-shadow:0 44px 96px -58px rgba(60,45,20,.5),0 0 90px -58px var(--ac)}
-html[data-theme="light"] .door-shot{filter:none;box-shadow:0 40px 80px -44px rgba(60,45,20,.5)}
+  box-shadow:0 0 0 1px rgba(var(--ac-rgb),.5),0 44px 96px -58px rgba(24,36,60,.45),0 0 90px -55px rgba(var(--ac-rgb),.4)}
+html[data-theme="light"] .door-shot{filter:none;box-shadow:0 0 0 1px var(--hair),0 40px 80px -44px rgba(24,36,60,.4)}
 html[data-theme="light"] .door-fly,
-html[data-theme="light"] .door-deva{filter:drop-shadow(0 3px 9px var(--ac));opacity:.7}
-html[data-theme="light"] .door-aham{--ac:#3F5688;--ac-hot:#2C4270}
+html[data-theme="light"] .door-deva{filter:drop-shadow(0 3px 9px rgba(var(--ac-rgb),.7));opacity:.7}
+html[data-theme="light"] .door-aham{--ac:#3F5688;--ac-rgb:63,86,136;--ac-hot:#2C4270}
 html[data-theme="light"] .door-aham .door-sky{background:
   radial-gradient(90% 70% at 20% 100%,rgba(63,86,136,.16),transparent 62%),
   linear-gradient(170deg,#EFF3F9,#E4EAF4 60%,#DAE2F0)}
-html[data-theme="light"] .door-music{--ac:#A8512A;--ac-hot:#8A4020}
+html[data-theme="light"] .door-music{--ac:#A8512A;--ac-rgb:168,81,42;--ac-hot:#8A4020}
 html[data-theme="light"] .door-music .door-sky{background:
   radial-gradient(90% 70% at 80% 100%,rgba(168,81,42,.16),transparent 62%),
   linear-gradient(170deg,#F8F0E4,#F1E6D6 60%,#EADFCC)}

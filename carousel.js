@@ -80,6 +80,8 @@
     view.addEventListener('pointercancel', release);
 
     addEventListener('resize', function(){ go(i, true); }, { passive: true });
-    go(0, true);
+    /* open on the middle screen: neighbours leaning in on both sides is what
+     tells the reader the strip keeps going, and it centres the first look */
+  go(Math.floor((slides.length - 1) / 2), true);
   });
 })();

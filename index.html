@@ -14,7 +14,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dharma-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,200..600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Doto:wght@100..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,200..600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/theme.css">
 </head>
@@ -23,19 +23,24 @@
 
 <header class="hud">
   <span class="live"><b></b> DHARMA</span>
-  <span>two apps · one desk</span>
+  <span class="hud-tag">two apps · one desk</span>
   <span class="hud-right">
-    <a href="#doors">↓</a>
+    <a class="dl dl-sm ghost" href="#doors">Both doors</a>
     <button class="theme" type="button" aria-label="Switch theme"><i class="dial" aria-hidden="true"></i></button>
   </span>
 </header>
 
-<main>
+<main class="desk">
 <section class="gate">
   <div class="wrap">
     <p class="kick">Software by Dharmendra Verma</p>
     <h1 class="wordmark">DHARMA</h1>
     <p class="lede">Two Android apps, both free, both open to read. Neither is interested in who you are.</p>
+    <div class="gate-cta">
+      <a class="dl" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download><span class="arw">↓</span><span class="lbl">Download AHAM</span><span class="sz">45 MB</span></a>
+      <a class="dl ghost" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download><span class="arw">↓</span><span class="lbl">Download AHAM Music</span><span class="sz">53 MB</span></a>
+    </div>
+    <p class="gate-meta">v0.8 · v1.0.0 · GPL-3.0 · no account, no tracker</p>
   </div>
 </section>
 
@@ -46,7 +51,7 @@
         <div class="door-sky"></div>
         <a class="door-link" href="/aham/" aria-label="AHAM — open the app page"></a>
         <div class="door-body">
-          <h2 class="door-name">AHAM</h2>
+          <h2 class="door-name"><span class="brand">AHAM</span></h2>
           <p class="door-say">Plays what you point it at, then forgets.</p>
           <p class="door-dl"><a class="dl dl-sm" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download aria-label="Download AHAM 0.8 APK, 45 megabytes"><span class="arw">↓</span><span class="lbl">Download</span><span class="sz">v0.8 · 45 MB</span></a></p>
         </div>
@@ -72,7 +77,7 @@
         <div class="door-sky"></div>
         <a class="door-link" href="/aham-music/" aria-label="AHAM Music — open the app page"></a>
         <div class="door-body">
-          <h2 class="door-name">AHAM Music</h2>
+          <h2 class="door-name"><span class="brand">AHAM</span> <span class="plain">Music</span></h2>
           <p class="door-say">A quiet room for the songs you own.</p>
           <p class="door-dl"><a class="dl dl-sm" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download aria-label="Download AHAM Music 1.0.0 APK, 53 megabytes"><span class="arw">↓</span><span class="lbl">Download</span><span class="sz">v1.0.0 · 53 MB</span></a></p>
         </div>
@@ -114,5 +119,6 @@
   </div>
 </footer>
 </main>
+<script src="/site.js"></script>
 </body>
 </html>
