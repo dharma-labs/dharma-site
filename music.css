@@ -71,10 +71,19 @@
 }
 
 .pond-copy{position:relative;z-index:8;max-width:min(960px,92%)}
-.pond-copy .display{font-size:clamp(38px,7.4vw,96px);margin:22px 0 0}
+.pond-copy .display{font-size:clamp(36px,6.6vw,86px);margin:18px 0 0}
 .pond-copy .display span{display:block}
 .pond-copy .display .l2{padding-left:clamp(0px,4.5vw,72px)}
-.pond-copy .lede{margin-top:26px}
+.pond-copy .lede{margin-top:24px}
+.pond-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:30px}
+@media (max-width:760px){
+  .pond{padding-bottom:118px}
+  .pond-copy .display{font-size:clamp(36px,11.4vw,60px)}
+  .pond-copy .lede{font-size:15px;margin-top:18px}
+  .pond-copy .cta{margin-top:24px}
+  .pond-copy .aside{display:none}
+  .pond-meta{display:none}
+}
 .pond-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-far)}
 .pond-meta b{color:var(--accent);font-weight:400}
@@ -113,7 +122,8 @@
   transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .act.on{opacity:1;transform:none}
 .act .n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);opacity:.85}
-.act h3{font-family:var(--deva);font-weight:400;font-size:clamp(23px,2.7vw,34px);line-height:1.18;margin:12px 0 12px;
+.act h3{font-family:var(--disp);font-weight:600;font-stretch:92%;letter-spacing:-.028em;
+  font-size:clamp(24px,2.7vw,36px);line-height:1.05;margin:12px 0 12px;
   text-shadow:0 0 22px rgba(8,7,6,.92),0 0 46px rgba(8,7,6,.7)}
 .act p{color:var(--bone-dim);font-size:15px;line-height:1.65;text-shadow:0 0 18px rgba(8,7,6,.95),0 0 40px rgba(8,7,6,.75)}
 .act.a1{top:12%;left:8%}
@@ -121,8 +131,11 @@
 .act.a3{bottom:8%;left:10%}
 .act.a4{bottom:6%;right:12%;text-align:right}
 @media (max-width:760px){
-  .act{width:80vw}
-  .act.a1{top:8%}.act.a2{top:42%}.act.a3{bottom:26%;left:8%}.act.a4{bottom:8%;right:8%}
+  .flight{height:290vh}
+  .act{width:82vw}
+  .act h3{font-size:22px}
+  .act p{font-size:14px}
+  .act.a1{top:6%}.act.a2{top:38%}.act.a3{bottom:30%;left:8%}.act.a4{bottom:22%;right:8%}
 }
 
 /* ============ 3. get it ============ */
@@ -136,13 +149,10 @@
 
 /* ============ 4. screens ============ */
 .screens{padding:clamp(56px,8vw,110px) 0 clamp(30px,5vw,70px)}
-.screens .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;margin-bottom:36px}
+.screens .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
 .hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-far);display:flex;align-items:center;gap:10px}
 .hint i{width:26px;height:1px;background:var(--accent);opacity:.6}
-/* the About sheet is shorter than the phone frames — let it keep its own shape */
-.shot.tall img{aspect-ratio:718/1436}
-.shot.short img{aspect-ratio:718/1242}
-.shot figure{background:#141212}
+.preview .pv-slide.is-on figure{border-color:var(--accent-deep)}
 
 /* ============ 5. detail ============ */
 .does{padding:clamp(70px,10vw,130px) 0}
@@ -150,7 +160,7 @@
 .tick{list-style:none;display:grid;gap:0}
 .tick li{display:grid;grid-template-columns:22px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--hair-soft);align-items:start}
 .tick li s{text-decoration:none;font-family:var(--mono);font-size:12px;color:var(--accent);opacity:.85;padding-top:2px}
-.tick li b{font-weight:500;color:var(--bone);display:block;font-size:15.5px}
+.tick li b{font-family:var(--disp);font-weight:600;font-stretch:96%;letter-spacing:-.018em;color:var(--bone);display:block;font-size:16.5px;line-height:1.2}
 .tick li em{font-style:normal;display:block;color:var(--bone-dim);font-size:14px;line-height:1.55}
 .blocklabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far);margin-bottom:20px;display:block}
 .blocklabel.hot{color:var(--accent)}
@@ -168,8 +178,3 @@
 .spec .note{margin-top:20px;padding:20px 22px;border:1px solid var(--hair);background:var(--panel);
   font-size:14px;color:var(--bone-dim);line-height:1.6;max-width:66ch}
 .spec .note b{color:var(--bone);font-weight:500}
-.quotes{display:grid;gap:18px;margin-top:44px}
-.quotes blockquote{border-left:1px solid var(--accent);padding:2px 0 2px 20px;
-  font-family:var(--deva);font-size:clamp(17px,1.9vw,23px);line-height:1.4;color:var(--bone)}
-.quotes cite{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--bone-far);font-style:normal}

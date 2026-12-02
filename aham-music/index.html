@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,200..600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/music.css">
 </head>
@@ -23,7 +23,10 @@
 <header class="hud">
   <a class="back" href="/"><i>←</i> DHARMA</a>
   <span class="live"><b></b> AHAM MUSIC · v1.0.0</span>
-  <a href="/aham/">AHAM&nbsp;→</a>
+  <span class="hud-right">
+    <a href="/aham/">AHAM&nbsp;→</a>
+    <a class="dl dl-sm hud-dl" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download><span class="arw">↓</span><span class="lbl">Get the APK</span></a>
+  </span>
 </header>
 
 <!-- one lotus, drawn once, used all along the bank -->
@@ -64,7 +67,18 @@
   <div class="wrap pond-copy">
     <p class="kick">अ · AHAM MUSIC</p>
     <h1 class="display"><span>The music was</span><span class="l2">already yours.</span></h1>
-    <p class="lede">AHAM Music reads the songs on your phone and plays them properly — moods you can pick by feel, lyrics that keep time, the codec and sample rate printed on the player. Nothing gets uploaded to find out who you are.</p>
+    <p class="lede">AHAM Music reads the songs on your phone and plays them properly — moods you can pick by feel, lyrics that keep time, the codec and sample rate printed on the player.</p>
+
+    <div class="cta">
+      <a class="dl" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download>
+        <span class="arw">↓</span><span class="lbl">Download AHAM Music</span><span class="sz">53 MB</span>
+      </a>
+      <a class="dl ghost" href="https://github.com/dharma-labs/ahamusic" target="_blank" rel="noopener">Source</a>
+    </div>
+    <p class="dl-note">Android 8.0+ · the APK is the download</p>
+
+    <p class="aside">Nothing gets uploaded to find out who you are. That was the whole point of writing it.</p>
+
     <div class="pond-meta">
       <span><b>v1.0.0</b> release</span>
       <span><b>53</b> MB</span>
@@ -159,39 +173,30 @@
         <p class="kick">Inside</p>
         <h2 class="h2" style="margin-top:14px">Seven screens, all of them yours.</h2>
       </div>
-      <p class="hint">drag <i></i></p>
+      <p class="hint"><span class="hint-d">drag, or use the arrow keys</span><span class="hint-m">swipe</span><i></i></p>
     </div>
   </div>
-  <div class="wrap">
-    <div class="reel">
-      <div class="shot rv tall">
-        <figure><img src="/assets/music-7.jpeg" alt="AHAM Music home with the dot-matrix wordmark" loading="lazy" width="718" height="1407"></figure>
-        <figcaption><b>01</b> Home — अ AHAM MUSIC, by Dharmendra</figcaption>
+
+  <div class="preview" data-carousel>
+    <button class="pv-arrow prev" type="button" aria-label="Previous screen">&#8592;</button>
+
+    <div class="pv-view" tabindex="0" role="group" aria-roledescription="carousel" aria-label="AHAM Music app screens">
+      <div class="pv-track">
+        <figure class="pv-slide"><img src="/assets/music-7.jpeg" alt="AHAM Music home with the dot-matrix wordmark" width="718" height="1407"></figure>
+        <figure class="pv-slide"><img src="/assets/music-1.jpeg" alt="For You screen with recently played" width="718" height="1436"></figure>
+        <figure class="pv-slide"><img src="/assets/music-3.jpeg" alt="Explore moods and moments grid" width="718" height="1430"></figure>
+        <figure class="pv-slide"><img src="/assets/music-5.jpeg" alt="Now playing screen with codec readout" width="718" height="1440"></figure>
+        <figure class="pv-slide"><img src="/assets/music-6.jpeg" alt="Synced lyrics screen" width="718" height="1415"></figure>
+        <figure class="pv-slide"><img src="/assets/music-4.jpeg" alt="Podcast browse screen" width="718" height="1436"></figure>
+        <figure class="pv-slide"><img src="/assets/music-2.jpeg" alt="About screen" width="718" height="1242"></figure>
       </div>
-      <div class="shot rv d1 tall">
-        <figure><img src="/assets/music-1.jpeg" alt="For You screen with recently played" loading="lazy" width="718" height="1436"></figure>
-        <figcaption><b>02</b> For you — recently played, no algorithm</figcaption>
-      </div>
-      <div class="shot rv d2 tall">
-        <figure><img src="/assets/music-3.jpeg" alt="Explore moods and moments grid" loading="lazy" width="718" height="1430"></figure>
-        <figcaption><b>03</b> Explore — moods &amp; moments</figcaption>
-      </div>
-      <div class="shot rv d3 tall">
-        <figure><img src="/assets/music-5.jpeg" alt="Now playing screen with codec readout" loading="lazy" width="718" height="1440"></figure>
-        <figcaption><b>04</b> Now playing — AAC · 44.1&nbsp;kHz, printed</figcaption>
-      </div>
-      <div class="shot rv d4 tall">
-        <figure><img src="/assets/music-6.jpeg" alt="Synced lyrics screen" loading="lazy" width="718" height="1415"></figure>
-        <figcaption><b>05</b> Synced lyrics, or static if you prefer</figcaption>
-      </div>
-      <div class="shot rv tall">
-        <figure><img src="/assets/music-4.jpeg" alt="Podcast browse screen" loading="lazy" width="718" height="1436"></figure>
-        <figcaption><b>06</b> Podcasts, filed by topic</figcaption>
-      </div>
-      <div class="shot rv d1 short">
-        <figure><img src="/assets/music-2.jpeg" alt="About screen" loading="lazy" width="718" height="1242"></figure>
-        <figcaption><b>07</b> About — the whole policy, in four lines</figcaption>
-      </div>
+    </div>
+
+    <button class="pv-arrow next" type="button" aria-label="Next screen">&#8594;</button>
+
+    <div class="pv-bar">
+      <div class="pv-dots" role="tablist" aria-label="Choose a screen"></div>
+      <p class="pv-count mono">1 / 7</p>
     </div>
   </div>
 </section>
@@ -229,24 +234,11 @@
 
 <hr class="rule">
 
-<!-- ─── the app's own words ───────────────────────────────── -->
-<section class="spec" id="spec">
-  <div class="wrap">
-    <p class="kick mut">Straight from the About screen</p>
-    <div class="quotes">
-      <blockquote>Independent open-source Android music player.<cite>01</cite></blockquote>
-      <blockquote>Based on the open-source Melo project.<cite>02</cite></blockquote>
-      <blockquote>Licensed under GNU GPL-3.0. You can read every line of it.<cite>03</cite></blockquote>
-      <blockquote>Not affiliated with Spotify, YouTube or Google.<cite>04</cite></blockquote>
-    </div>
-  </div>
-</section>
-
 <footer class="wrap">
   <div class="foot">
     <div>
       <p class="sig">Dharmendra Verma</p>
-      <p class="fine">AHAM Music · v1.0.0 · GPL-3.0<br>Nothing on this page loads a tracker.</p>
+      <p class="fine">AHAM Music · v1.0.0 · GPL-3.0</p>
     </div>
     <nav>
       <a href="/">DHARMA</a>
@@ -259,7 +251,15 @@
 
 </main>
 
+<div class="thumb">
+  <div class="thumb-txt"><b>AHAM Music</b><span>53 MB · Android 8.0+</span></div>
+  <a class="dl" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download>
+    <span class="arw">↓</span><span class="lbl">Download</span>
+  </a>
+</div>
+
 <script src="/site.js"></script>
 <script src="/flight.js"></script>
+<script src="/carousel.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,200..600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/aham.css">
 </head>
@@ -23,7 +23,10 @@
 <header class="hud">
   <a class="back" href="/"><i>←</i> DHARMA</a>
   <span class="live"><b></b> AHAM · v0.8</span>
-  <a href="/aham-music/">AHAM&nbsp;MUSIC&nbsp;→</a>
+  <span class="hud-right">
+    <a href="/aham-music/">AHAM&nbsp;MUSIC&nbsp;→</a>
+    <a class="dl dl-sm hud-dl" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download><span class="arw">↓</span><span class="lbl">Get the APK</span></a>
+  </span>
 </header>
 
 <main>
@@ -63,6 +66,17 @@
     <p class="kick">अहम् · AHAM</p>
     <h1 class="display"><span>A butterfly</span><span class="l2">doesn't ask.</span></h1>
     <p class="lede">It plays what you point it at — a link, a video, a stream. No account to open it, no feed to sell you, nobody keeping a file on what you watched.</p>
+
+    <div class="cta">
+      <a class="dl" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download>
+        <span class="arw">↓</span><span class="lbl">Download AHAM</span><span class="sz">45 MB</span>
+      </a>
+      <a class="dl ghost" href="https://github.com/dharma-labs/ahamm" target="_blank" rel="noopener">Source</a>
+    </div>
+    <p class="dl-note">Android 6.0+ · the APK is the download</p>
+
+    <p class="aside">I built this because I got tired of opening an app to be asked who I am.</p>
+
     <div class="world-meta">
       <span><b>v0.8</b> release</span>
       <span><b>45</b> MB</span>
@@ -161,27 +175,27 @@
         <p class="kick">Inside</p>
         <h2 class="h2" style="margin-top:14px">Four screens. That's the app.</h2>
       </div>
-      <p class="hint">drag <i></i></p>
+      <p class="hint"><span class="hint-d">drag, or use the arrow keys</span><span class="hint-m">swipe</span><i></i></p>
     </div>
   </div>
-  <div class="wrap">
-    <div class="reel reel-aham">
-      <div class="shot rv">
-        <figure><img src="/assets/aham-1.jpeg" alt="AHAM player in the light theme" loading="lazy" width="718" height="1436"></figure>
-        <figcaption><b>01</b> Daylight — playing, with queue one swipe away</figcaption>
+
+  <div class="preview" data-carousel>
+    <button class="pv-arrow prev" type="button" aria-label="Previous screen">&#8592;</button>
+
+    <div class="pv-view" tabindex="0" role="group" aria-roledescription="carousel" aria-label="AHAM app screens">
+      <div class="pv-track">
+        <figure class="pv-slide"><img src="/assets/aham-1.jpeg" alt="AHAM player in the light theme" width="718" height="1436"></figure>
+        <figure class="pv-slide"><img src="/assets/aham-2.jpeg" alt="AHAM player in the dark theme" width="718" height="1430"></figure>
+        <figure class="pv-slide"><img src="/assets/aham-3.jpeg" alt="AHAM search results" width="718" height="1425"></figure>
+        <figure class="pv-slide"><img src="/assets/aham-4.jpeg" alt="AHAM search suggestions while typing" width="720" height="1437"></figure>
       </div>
-      <div class="shot rv d1">
-        <figure><img src="/assets/aham-2.jpeg" alt="AHAM player in the dark theme" loading="lazy" width="718" height="1430"></figure>
-        <figcaption><b>02</b> Night — the same screen, no blue glare</figcaption>
-      </div>
-      <div class="shot rv d2">
-        <figure><img src="/assets/aham-3.jpeg" alt="AHAM search results" loading="lazy" width="718" height="1425"></figure>
-        <figcaption><b>03</b> Search — results, not a feed</figcaption>
-      </div>
-      <div class="shot rv d3">
-        <figure><img src="/assets/aham-4.jpeg" alt="AHAM search suggestions" loading="lazy" width="720" height="1437"></figure>
-        <figcaption><b>04</b> Suggestions while you type</figcaption>
-      </div>
+    </div>
+
+    <button class="pv-arrow next" type="button" aria-label="Next screen">&#8594;</button>
+
+    <div class="pv-bar">
+      <div class="pv-dots" role="tablist" aria-label="Choose a screen"></div>
+      <p class="pv-count mono">1 / 4</p>
     </div>
   </div>
 </section>
@@ -233,7 +247,7 @@
   <div class="foot">
     <div>
       <p class="sig">Dharmendra Verma</p>
-      <p class="fine">AHAM · v0.8 · GPL-3.0<br>Nothing on this page loads a tracker.</p>
+      <p class="fine">AHAM · v0.8 · GPL-3.0</p>
     </div>
     <nav>
       <a href="/">DHARMA</a>
@@ -246,7 +260,16 @@
 
 </main>
 
+<!-- mobile keeps the download under the thumb, always -->
+<div class="thumb">
+  <div class="thumb-txt"><b>AHAM</b><span>45 MB · Android 6.0+</span></div>
+  <a class="dl" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download>
+    <span class="arw">↓</span><span class="lbl">Download</span>
+  </a>
+</div>
+
 <script src="/site.js"></script>
 <script src="/flight.js"></script>
+<script src="/carousel.js"></script>
 </body>
 </html>

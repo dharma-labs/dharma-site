@@ -54,15 +54,26 @@
 }
 
 .world-copy{position:relative;z-index:8;max-width:min(940px,92%)}
-.world-copy .display{margin:22px 0 0}
+.display{font-size:clamp(38px,6.6vw,82px)}
+.world-copy .display{margin:18px 0 0}
 .world-copy .display span{display:block}
 .world-copy .display .l2{padding-left:clamp(0px,7vw,120px)}
-.world-copy .lede{margin-top:26px}
+.world-copy .lede{margin-top:24px}
+.world-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:30px}
 .world-meta{
-  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;
+  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-far);
 }
 .world-meta b{color:var(--accent);font-weight:400}
+@media (max-width:760px){
+  .world{padding-bottom:118px}
+  .world-copy .display{font-size:clamp(40px,12.4vw,64px)}
+  .world-copy .lede{font-size:15px;margin-top:18px}
+  .world-copy .cta{margin-top:24px}
+  .world-copy .aside{display:none}
+  /* the bar under the thumb already carries version, size and the button */
+  .world-meta{display:none}
+}
 
 .scrollcue{
   position:absolute;right:var(--gut);bottom:clamp(56px,9vh,110px);z-index:8;
@@ -110,18 +121,24 @@
 }
 .act.on{opacity:1;transform:none}
 .act .n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);opacity:.8}
-.act h3{font-family:var(--deva);font-weight:400;font-size:clamp(23px,2.7vw,34px);line-height:1.18;margin:12px 0 12px;
+.act h3{font-family:var(--disp);font-weight:600;font-stretch:92%;letter-spacing:-.028em;
+  font-size:clamp(24px,2.7vw,36px);line-height:1.05;margin:12px 0 12px;
   text-shadow:0 0 22px rgba(6,7,12,.95),0 0 48px rgba(6,7,12,.72)}
 .act p{color:var(--bone-dim);font-size:15px;line-height:1.65;
   text-shadow:0 0 18px rgba(6,7,12,.95),0 0 42px rgba(6,7,12,.78)}
 .act.a1{top:14%;left:8%}
 .act.a2{top:15%;right:8%;text-align:right}
 .act.a3{bottom:4%;left:12%}
+/* a phone scroll is a flick, not a read: fewer screens to push through,
+   and the copy kept clear of the bar under the thumb */
 @media (max-width:760px){
-  .act{width:78vw}
-  .act.a1{top:9%;left:8%}
-  .act.a2{top:46%;right:6%;left:auto}
-  .act.a3{bottom:8%;left:8%}
+  .flight{height:250vh}
+  .act{width:80vw}
+  .act h3{font-size:23px}
+  .act p{font-size:14px}
+  .act.a1{top:7%;left:8%}
+  .act.a2{top:44%;right:6%;left:auto}
+  .act.a3{bottom:22%;left:8%}
 }
 .flight .veil{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(64% 48% at 50% 50%,transparent 40%,rgba(5,6,10,.55) 100%)}
@@ -137,8 +154,7 @@
 
 /* ============ 4. screens ============ */
 .screens{padding:clamp(60px,8vw,110px) 0 clamp(40px,6vw,80px)}
-.screens .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;margin-bottom:36px}
-.reel-aham .shot img{filter:saturate(1.02)}
+.screens .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
 .hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-far);display:flex;align-items:center;gap:10px}
 .hint i{width:26px;height:1px;background:var(--accent);opacity:.6}
 
@@ -151,7 +167,7 @@
   text-decoration:none;font-family:var(--mono);font-size:12px;color:var(--accent);opacity:.85;padding-top:2px;
 }
 .tick li.no s{color:var(--bone-far);opacity:.6}
-.tick li b{font-weight:500;color:var(--bone);display:block;font-size:15.5px}
+.tick li b{font-family:var(--disp);font-weight:600;font-stretch:96%;letter-spacing:-.018em;color:var(--bone);display:block;font-size:16.5px;line-height:1.2}
 .tick li em{font-style:normal;display:block;color:var(--bone-dim);font-size:14px;line-height:1.55}
 .blocklabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far);margin-bottom:20px;display:block}
 .blocklabel.hot{color:var(--accent)}

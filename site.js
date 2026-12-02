@@ -50,6 +50,24 @@
     motes.innerHTML = out;
   }
 
+  /* Desktop: the display type is set narrow and loosens as the pointer nears it —
+     the headline reacts before you read it. Phones get none of this. */
+  var disp = document.querySelector('.display');
+  if (disp && !reduce && matchMedia('(pointer:fine)').matches) {
+    var sched = false;
+    addEventListener('pointermove', function(e){
+      if (sched) return;
+      sched = true;
+      requestAnimationFrame(function(){
+        sched = false;
+        var r = disp.getBoundingClientRect();
+        var dy = Math.max(0, Math.abs(e.clientY - (r.top + r.height / 2)) - r.height / 2);
+        var f = Math.max(0, 1 - dy / (innerHeight * .85));
+        disp.style.fontStretch = (76 + 24 * f).toFixed(1) + '%';
+      });
+    }, {passive: true});
+  }
+
   /* the hero insect drifts toward the pointer, loosely */
   var fly = document.getElementById('heroFly'), world = document.getElementById('world');
   if (fly && world && !reduce && matchMedia('(pointer:fine)').matches) {
