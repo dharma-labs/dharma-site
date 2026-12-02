@@ -55,24 +55,17 @@
 
 .world-copy{position:relative;z-index:8;max-width:min(940px,92%)}
 .display{font-size:clamp(38px,6.6vw,82px)}
-.world-copy .display{margin:18px 0 0}
+.world-copy .display{margin:clamp(16px,2.4vh,28px) 0 0}
 .world-copy .display span{display:block}
 .world-copy .display .l2{padding-left:clamp(0px,7vw,120px)}
-.world-copy .lede{margin-top:24px}
-.world-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:30px}
-.world-meta{
-  display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-far);
-}
-.world-meta b{color:var(--accent);font-weight:400}
+.world-copy .lede{margin-top:clamp(20px,2.8vh,32px);max-width:34ch}
+.world-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;
+  margin-top:clamp(26px,4vh,44px)}
 @media (max-width:760px){
   .world{padding-bottom:118px}
   .world-copy .display{font-size:clamp(40px,12.4vw,64px)}
-  .world-copy .lede{font-size:15px;margin-top:18px}
+  .world-copy .lede{font-size:15.5px;margin-top:18px;max-width:30ch}
   .world-copy .cta{margin-top:24px}
-  .world-copy .aside{display:none}
-  /* the bar under the thumb already carries version, size and the button */
-  .world-meta{display:none}
 }
 
 .scrollcue{

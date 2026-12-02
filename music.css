@@ -71,22 +71,18 @@
 }
 
 .pond-copy{position:relative;z-index:8;max-width:min(960px,92%)}
-.pond-copy .display{font-size:clamp(36px,6.6vw,86px);margin:18px 0 0}
+.pond-copy .display{font-size:clamp(36px,6.6vw,86px);margin:clamp(16px,2.4vh,28px) 0 0}
 .pond-copy .display span{display:block}
 .pond-copy .display .l2{padding-left:clamp(0px,4.5vw,72px)}
-.pond-copy .lede{margin-top:24px}
-.pond-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:30px}
+.pond-copy .lede{margin-top:clamp(20px,2.8vh,32px);max-width:34ch}
+.pond-copy .cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;
+  margin-top:clamp(26px,4vh,44px)}
 @media (max-width:760px){
   .pond{padding-bottom:118px}
   .pond-copy .display{font-size:clamp(36px,11.4vw,60px)}
-  .pond-copy .lede{font-size:15px;margin-top:18px}
+  .pond-copy .lede{font-size:15.5px;margin-top:18px;max-width:30ch}
   .pond-copy .cta{margin-top:24px}
-  .pond-copy .aside{display:none}
-  .pond-meta{display:none}
 }
-.pond-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-far)}
-.pond-meta b{color:var(--accent);font-weight:400}
 .scrollcue{position:absolute;right:var(--gut);bottom:clamp(64px,11vh,130px);z-index:8;
   display:flex;flex-direction:column;align-items:center;gap:12px;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far)}
