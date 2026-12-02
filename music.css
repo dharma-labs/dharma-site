@@ -1,0 +1,175 @@
+/* AHAM MUSIC — a glowing pond at night: flowers on the bank, a river running
+   through the story, the whole sky reflected in the water. */
+
+.page-music{background:#0C0908}
+
+/* ============ 1. the pond ============ */
+.pond{
+  position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+  isolation:isolate;padding:0 0 clamp(64px,11vh,130px);
+}
+.universe{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(64% 40% at 50% 96%,rgba(217,138,95,.22),rgba(142,75,52,.08) 42%,transparent 70%),
+    radial-gradient(44% 30% at 82% 16%,rgba(246,199,154,.10),transparent 72%),
+    radial-gradient(38% 26% at 12% 30%,rgba(255,214,170,.07),transparent 74%),
+    linear-gradient(180deg,#070605 0%,#0C0A08 38%,#131010 62%,#0D0B0A 100%);
+}
+.band{ /* a low aurora over the water, the "glowing universe" */
+  position:absolute;left:-16%;right:-16%;top:8%;height:36%;z-index:1;
+  background:linear-gradient(100deg,transparent,rgba(246,199,154,.13) 28%,rgba(217,138,95,.09) 52%,rgba(150,190,190,.07) 70%,transparent);
+  filter:blur(34px);transform:skewY(-4deg);
+  animation:sweep 22s ease-in-out infinite alternate;
+}
+@keyframes sweep{from{transform:skewY(-4deg) translateX(-4%)}to{transform:skewY(-2deg) translateX(5%)}}
+.stars{position:absolute;inset:0 0 46% 0;z-index:2}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#FFF3E6;
+  opacity:var(--o,.5);animation:twinkle var(--t,5s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:calc(var(--o,.5) * .2);transform:scale(.7)}50%{opacity:var(--o,.5);transform:scale(1)}}
+
+/* waterline */
+.water{position:absolute;left:0;right:0;bottom:0;height:44%;z-index:3;overflow:hidden;
+  mask-image:linear-gradient(180deg,transparent 0,#000 26%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+.water::before{ /* the sky, turned upside down */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(60% 90% at 50% 0%,rgba(217,138,95,.22),transparent 66%),
+    linear-gradient(180deg,rgba(14,12,11,.1),#0A0807 78%);
+}
+.water::after{ /* ripples */
+  content:"";position:absolute;left:-30%;right:-30%;top:14%;bottom:0;opacity:.34;
+  background:repeating-linear-gradient(180deg,rgba(255,236,214,.09) 0 1px,transparent 1px 11px);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 72%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 72%);
+  animation:ripple 9s linear infinite;
+}
+@keyframes ripple{from{transform:translateY(0) scaleY(1)}to{transform:translateY(11px) scaleY(1.02)}}
+
+/* lotus on the bank — the mark lives in a <use> shadow tree, so it is styled
+   by inheritance only: colour here, geometry as attributes in the symbol */
+.bank{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none;height:34%}
+.bank svg{position:absolute;bottom:0;width:var(--w,120px);height:auto;overflow:visible;
+  color:var(--accent);opacity:var(--o,.6);filter:drop-shadow(0 0 18px rgba(217,138,95,.35));
+  animation:breathe var(--bd,6s) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes breathe{from{transform:scale(.985) translateY(1px)}to{transform:scale(1.02) translateY(-2px)}}
+
+/* petals lifted off the surface */
+.petal-motes{position:absolute;inset:0;z-index:4;pointer-events:none}
+.petal-motes i{
+  position:absolute;left:var(--x);bottom:var(--y);width:var(--s,4px);height:var(--s,4px);border-radius:50%;
+  background:radial-gradient(circle,#FFEBD2,rgba(217,138,95,.35) 58%,transparent);
+  opacity:0;animation:float var(--d,15s) ease-in-out infinite;animation-delay:var(--dl,0s);
+}
+@keyframes float{
+  0%{opacity:0;transform:translate3d(0,0,0)}
+  16%{opacity:.9}
+  55%{transform:translate3d(calc(var(--dx,30px) * .5),-26vh,0) }
+  82%{opacity:.34}
+  100%{opacity:0;transform:translate3d(var(--dx,30px),-52vh,0)}
+}
+
+.pond-copy{position:relative;z-index:8;max-width:min(960px,92%)}
+.pond-copy .display{font-size:clamp(38px,7.4vw,96px);margin:22px 0 0}
+.pond-copy .display span{display:block}
+.pond-copy .display .l2{padding-left:clamp(0px,4.5vw,72px)}
+.pond-copy .lede{margin-top:26px}
+.pond-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-far)}
+.pond-meta b{color:var(--accent);font-weight:400}
+.scrollcue{position:absolute;right:var(--gut);bottom:clamp(64px,11vh,130px);z-index:8;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far)}
+.scrollcue i{width:1px;height:60px;background:linear-gradient(180deg,var(--hair),transparent);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;top:-40%;width:1px;height:40%;background:var(--accent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+@media (max-width:760px){.scrollcue{display:none}}
+
+/* ============ 2. the river ============ */
+.flight{position:relative;height:360vh;z-index:5}
+.flight .stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:linear-gradient(180deg,#0A0807 0%,#080706 42%,#0C0908 100%)}
+.flight .trail{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.flight .trail path{fill:none}
+.trail-ghost{stroke:rgba(246,199,154,.10);stroke-width:1;stroke-dasharray:2 8;stroke-linecap:round}
+.trail-live{stroke:url(#riverGrad);stroke-width:1.6;stroke-linecap:round}
+.flight .bankglow{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;
+  background:radial-gradient(58% 100% at 26% 108%,rgba(142,75,52,.16),transparent 68%);filter:blur(34px)}
+
+/* the seed of light that travels the river */
+.drifter{
+  position:absolute;z-index:6;left:var(--lx,50%);top:var(--ly,50%);width:var(--w,20px);height:var(--w,20px);
+  transform:translate(var(--ox,0px),var(--oy,0px)) translate(-50%,-50%);will-change:transform}
+.drifter.track{left:0;top:0}
+.drifter .core{display:block;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle,#FFFBF3 0 26%,rgba(246,199,154,.95) 42%,rgba(217,138,95,.4) 64%,transparent 80%);
+  filter:drop-shadow(0 0 8px rgba(255,226,190,.95)) drop-shadow(0 0 26px rgba(246,199,154,.7)) drop-shadow(0 0 60px rgba(217,138,95,.45))}
+.drifter::before{content:"";position:absolute;inset:-140%;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,199,154,.16),transparent 58%);animation:breathe 3.4s ease-in-out infinite alternate}
+
+.acts{position:absolute;inset:0;z-index:3}
+.act{position:absolute;width:min(372px,74vw);opacity:0;transform:translateY(26px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.act.on{opacity:1;transform:none}
+.act .n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--accent);opacity:.85}
+.act h3{font-family:var(--deva);font-weight:400;font-size:clamp(23px,2.7vw,34px);line-height:1.18;margin:12px 0 12px;
+  text-shadow:0 0 22px rgba(8,7,6,.92),0 0 46px rgba(8,7,6,.7)}
+.act p{color:var(--bone-dim);font-size:15px;line-height:1.65;text-shadow:0 0 18px rgba(8,7,6,.95),0 0 40px rgba(8,7,6,.75)}
+.act.a1{top:12%;left:8%}
+.act.a2{top:19%;right:8%;text-align:right}
+.act.a3{bottom:8%;left:10%}
+.act.a4{bottom:6%;right:12%;text-align:right}
+@media (max-width:760px){
+  .act{width:80vw}
+  .act.a1{top:8%}.act.a2{top:42%}.act.a3{bottom:26%;left:8%}.act.a4{bottom:8%;right:8%}
+}
+
+/* ============ 3. get it ============ */
+.get{padding:clamp(84px,13vw,160px) 0 clamp(60px,8vw,100px);position:relative}
+.get::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(46% 56% at 84% 20%,rgba(217,138,95,.10),transparent 70%)}
+.get .h2{margin:18px 0 22px;max-width:22ch}
+.get .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:38px}
+.get .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,72px);align-items:start}
+@media (max-width:860px){.get .split{grid-template-columns:1fr}}
+
+/* ============ 4. screens ============ */
+.screens{padding:clamp(56px,8vw,110px) 0 clamp(30px,5vw,70px)}
+.screens .head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;margin-bottom:36px}
+.hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-far);display:flex;align-items:center;gap:10px}
+.hint i{width:26px;height:1px;background:var(--accent);opacity:.6}
+/* the About sheet is shorter than the phone frames — let it keep its own shape */
+.shot.tall img{aspect-ratio:718/1436}
+.shot.short img{aspect-ratio:718/1242}
+.shot figure{background:#141212}
+
+/* ============ 5. detail ============ */
+.does{padding:clamp(70px,10vw,130px) 0}
+.does .h2{margin-bottom:38px;max-width:22ch}
+.tick{list-style:none;display:grid;gap:0}
+.tick li{display:grid;grid-template-columns:22px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--hair-soft);align-items:start}
+.tick li s{text-decoration:none;font-family:var(--mono);font-size:12px;color:var(--accent);opacity:.85;padding-top:2px}
+.tick li b{font-weight:500;color:var(--bone);display:block;font-size:15.5px}
+.tick li em{font-style:normal;display:block;color:var(--bone-dim);font-size:14px;line-height:1.55}
+.blocklabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-far);margin-bottom:20px;display:block}
+.blocklabel.hot{color:var(--accent)}
+
+/* mood chips, straight off the app */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chips span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  padding:9px 15px;border:1px solid var(--hair);color:var(--bone-dim);
+  transition:color .3s,border-color .3s,background .3s;
+}
+.chips span:hover{color:#0C0908;background:var(--accent);border-color:var(--accent)}
+
+.spec{padding:clamp(40px,6vw,80px) 0 clamp(70px,9vw,120px)}
+.spec .note{margin-top:20px;padding:20px 22px;border:1px solid var(--hair);background:var(--panel);
+  font-size:14px;color:var(--bone-dim);line-height:1.6;max-width:66ch}
+.spec .note b{color:var(--bone);font-weight:500}
+.quotes{display:grid;gap:18px;margin-top:44px}
+.quotes blockquote{border-left:1px solid var(--accent);padding:2px 0 2px 20px;
+  font-family:var(--deva);font-size:clamp(17px,1.9vw,23px);line-height:1.4;color:var(--bone)}
+.quotes cite{display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--bone-far);font-style:normal}

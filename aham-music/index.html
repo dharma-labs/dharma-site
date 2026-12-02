@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHAM Music — a player for the songs you already own · DHARMA</title>
+<meta name="description" content="AHAM Music plays your own files — moods, synced lyrics, codec readouts, podcasts. Independent, open source, nothing uploaded. Download the APK directly.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dharma-labs-apps.vercel.app/aham-music/">
+<meta property="og:title" content="AHAM Music — the music was already on your phone">
+<meta property="og:description" content="An independent open-source Android player. It reads your files and keeps them to itself.">
+<meta property="og:image" content="/assets/og.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/music.css">
+</head>
+<body class="page-music">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="back" href="/"><i>←</i> DHARMA</a>
+  <span class="live"><b></b> AHAM MUSIC · v1.0.0</span>
+  <a href="/aham/">AHAM&nbsp;→</a>
+</header>
+
+<!-- one lotus, drawn once, used all along the bank -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lotus" viewBox="0 0 120 86">
+    <ellipse cx="60" cy="66" rx="44" ry="15" fill="currentColor" opacity=".16"/>
+    <path d="M60,74 C58,64 60,56 60,50" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".72">
+      <path d="M60,72 C40,70 26,58 24,44 C38,50 54,60 60,72 Z"/>
+      <path d="M60,72 C48,64 42,48 44,32 C54,44 60,58 60,72 Z"/>
+      <path d="M60,72 C56,58 56,42 60,26 C64,42 64,58 60,72 Z"/>
+      <path d="M60,72 C72,64 78,48 76,32 C66,44 60,58 60,72 Z"/>
+      <path d="M60,72 C80,70 94,58 96,44 C82,50 66,60 60,72 Z"/>
+    </g>
+    <circle cx="60" cy="66" r="3.2" fill="#F6C79A"/>
+  </symbol>
+</svg>
+
+<main>
+
+<!-- ─── the pond ──────────────────────────────────────────── -->
+<section class="pond" id="world">
+  <div class="universe" aria-hidden="true"></div>
+  <div class="band" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="water" aria-hidden="true"></div>
+  <div class="petal-motes" id="motes" aria-hidden="true"></div>
+
+  <div class="bank" aria-hidden="true">
+    <svg style="--w:96px;left:2%;bottom:5%;--o:.5;--bd:7.2s"><use href="#lotus"/></svg>
+    <svg style="--w:152px;left:13%;bottom:-3%;--o:.7;--bd:5.4s"><use href="#lotus"/></svg>
+    <svg style="--w:70px;left:32%;bottom:10%;--o:.4;--bd:8.1s"><use href="#lotus"/></svg>
+    <svg style="--w:112px;right:26%;bottom:1%;--o:.6;--bd:6.3s"><use href="#lotus"/></svg>
+    <svg style="--w:62px;right:12%;bottom:13%;--o:.34;--bd:9s"><use href="#lotus"/></svg>
+    <svg style="--w:136px;right:-2%;bottom:-2%;--o:.66;--bd:5.9s"><use href="#lotus"/></svg>
+  </div>
+
+  <div class="wrap pond-copy">
+    <p class="kick">अ · AHAM MUSIC</p>
+    <h1 class="display"><span>The music was</span><span class="l2">already yours.</span></h1>
+    <p class="lede">AHAM Music reads the songs on your phone and plays them properly — moods you can pick by feel, lyrics that keep time, the codec and sample rate printed on the player. Nothing gets uploaded to find out who you are.</p>
+    <div class="pond-meta">
+      <span><b>v1.0.0</b> release</span>
+      <span><b>53</b> MB</span>
+      <span><b>Android</b> 8.0 +</span>
+      <span><b>GPL-3.0</b> open source</span>
+    </div>
+  </div>
+
+  <div class="scrollcue" aria-hidden="true">follow the water<i></i></div>
+</section>
+
+<!-- ─── the river ─────────────────────────────────────────── -->
+<section class="flight" id="flight" aria-label="How AHAM Music behaves">
+  <div class="stage">
+    <div class="bankglow" aria-hidden="true"></div>
+    <svg class="trail" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8E4B34" stop-opacity=".16"/>
+          <stop offset="58%" stop-color="#D98A5F" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#F6C79A"/>
+        </linearGradient>
+      </defs>
+      <path class="trail-ghost" d="M20,560 C220,556 250,400 450,392 C650,384 640,560 830,520 C1010,482 950,240 1180,170"/>
+      <path class="trail-live" d="M20,560 C220,556 250,400 450,392 C650,384 640,560 830,520 C1010,482 950,240 1180,170"/>
+    </svg>
+    <div class="drifter" style="--w:clamp(22px,3vw,40px)"><span class="core"></span></div>
+
+    <div class="acts">
+      <div class="act a1" data-at="0" data-span=".30">
+        <p class="n">I</p>
+        <h3>A pond keeps whatever falls into it.</h3>
+        <p>Songs, albums, artists, folders, downloads — indexed on the device and nowhere else. It needs storage, not your email.</p>
+      </div>
+      <div class="act a2" data-at=".24" data-span=".30">
+        <p class="n">II</p>
+        <h3>There is a mood for the evening.</h3>
+        <p>Explore opens as a grid of moods and moments — Romance, Relax, Feel good — with podcasts filed by topic when you want a voice instead of a song.</p>
+      </div>
+      <div class="act a3" data-at=".49" data-span=".30">
+        <p class="n">III</p>
+        <h3>The words arrive on the beat.</h3>
+        <p>Synced lyrics scroll in time, with a static mode for when you would rather just read them. Elapsed and remaining, right where you look.</p>
+      </div>
+      <div class="act a4" data-at=".74" data-span=".35">
+        <p class="n">IV</p>
+        <h3>It glows, and then it stops.</h3>
+        <p>One warm colour in a near-black room. No badge, no feed, no message you didn't start. Close it and the pond is still.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── get it ────────────────────────────────────────────── -->
+<section class="get" id="get">
+  <div class="wrap split">
+    <div>
+      <p class="kick">Take it</p>
+      <h2 class="h2">One press. The APK, straight from the release.</h2>
+      <p class="lede">No store page, no subscription, no account to hold the file hostage. The button below points at GitHub and the download starts the moment you let go.</p>
+      <div class="cta">
+        <a class="dl" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download>
+          <span class="arw">↓</span><span class="lbl">Download AHAM Music</span><span class="sz">53 MB</span>
+        </a>
+        <a class="dl ghost" href="https://github.com/dharma-labs/ahamusic" target="_blank" rel="noopener">Source</a>
+      </div>
+      <p class="dl-note">Android 8.0+ · allow "install unknown apps" when asked</p>
+      <div class="chips">
+        <span>Romance</span><span>Relax</span><span>Feel good</span>
+      </div>
+    </div>
+
+    <dl class="sheet">
+      <div class="row"><dt>Version</dt><dd><b>1.0.0</b> — latest release</dd></div>
+      <div class="row"><dt>File</dt><dd>AHAM-Music-1.0.0.apk · 53 MB</dd></div>
+      <div class="row"><dt>Requires</dt><dd>Android 8.0 (API 26) or newer</dd></div>
+      <div class="row"><dt>Formats</dt><dd>Whatever Android decodes — MP3, AAC, FLAC, OGG, WAV</dd></div>
+      <div class="row"><dt>Permissions</dt><dd>Storage read, network for online sources</dd></div>
+      <div class="row"><dt>Licence</dt><dd>GNU GPL-3.0</dd></div>
+      <div class="row"><dt>Repo</dt><dd>dharma-labs/ahamusic</dd></div>
+    </dl>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ─── screens ───────────────────────────────────────────── -->
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">Inside</p>
+        <h2 class="h2" style="margin-top:14px">Seven screens, all of them yours.</h2>
+      </div>
+      <p class="hint">drag <i></i></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="reel">
+      <div class="shot rv tall">
+        <figure><img src="/assets/music-7.jpeg" alt="AHAM Music home with the dot-matrix wordmark" loading="lazy" width="718" height="1407"></figure>
+        <figcaption><b>01</b> Home — अ AHAM MUSIC, by Dharmendra</figcaption>
+      </div>
+      <div class="shot rv d1 tall">
+        <figure><img src="/assets/music-1.jpeg" alt="For You screen with recently played" loading="lazy" width="718" height="1436"></figure>
+        <figcaption><b>02</b> For you — recently played, no algorithm</figcaption>
+      </div>
+      <div class="shot rv d2 tall">
+        <figure><img src="/assets/music-3.jpeg" alt="Explore moods and moments grid" loading="lazy" width="718" height="1430"></figure>
+        <figcaption><b>03</b> Explore — moods &amp; moments</figcaption>
+      </div>
+      <div class="shot rv d3 tall">
+        <figure><img src="/assets/music-5.jpeg" alt="Now playing screen with codec readout" loading="lazy" width="718" height="1440"></figure>
+        <figcaption><b>04</b> Now playing — AAC · 44.1&nbsp;kHz, printed</figcaption>
+      </div>
+      <div class="shot rv d4 tall">
+        <figure><img src="/assets/music-6.jpeg" alt="Synced lyrics screen" loading="lazy" width="718" height="1415"></figure>
+        <figcaption><b>05</b> Synced lyrics, or static if you prefer</figcaption>
+      </div>
+      <div class="shot rv tall">
+        <figure><img src="/assets/music-4.jpeg" alt="Podcast browse screen" loading="lazy" width="718" height="1436"></figure>
+        <figcaption><b>06</b> Podcasts, filed by topic</figcaption>
+      </div>
+      <div class="shot rv d1 short">
+        <figure><img src="/assets/music-2.jpeg" alt="About screen" loading="lazy" width="718" height="1242"></figure>
+        <figcaption><b>07</b> About — the whole policy, in four lines</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── what it does ──────────────────────────────────────── -->
+<section class="does" id="does">
+  <div class="wrap">
+    <p class="kick">The deal</p>
+    <h2 class="h2">A player, and only a player.</h2>
+    <div class="grid-2" style="margin-top:44px">
+      <div>
+        <span class="blocklabel hot">Does</span>
+        <ul class="tick">
+          <li><s>+</s><div><b>Reads your library as it is</b><em>By song, album, artist, folder — the way you filed it.</em></div></li>
+          <li><s>+</s><div><b>Shows the signal</b><em>Codec and sample rate on the player, so you can see what your hardware is doing.</em></div></li>
+          <li><s>+</s><div><b>Keeps time with the words</b><em>Synced lyrics with a static fallback.</em></div></li>
+          <li><s>+</s><div><b>Sorts by feel</b><em>Moods and moments, plus podcast topics when a voice suits better.</em></div></li>
+          <li><s>+</s><div><b>Shuffles, repeats, loves</b><em>Transport you can reach with a thumb, in the dark.</em></div></li>
+          <li><s>+</s><div><b>Looks after itself at night</b><em>Warm near-black. No white rectangle at 2 a.m.</em></div></li>
+        </ul>
+      </div>
+      <div>
+        <span class="blocklabel">Refuses</span>
+        <ul class="tick">
+          <li><s>×</s><div><b>An account</b><em>There is no sign-in screen in the app.</em></div></li>
+          <li><s>×</s><div><b>Uploads</b><em>Your files stay on the phone. It has nothing to sync them to.</em></div></li>
+          <li><s>×</s><div><b>Ads and trackers</b><em>No ad SDK, no analytics beacon compiled in.</em></div></li>
+          <li><s>×</s><div><b>A subscription</b><em>The release is the product. Pay nothing, own nothing less.</em></div></li>
+          <li><s>×</s><div><b>A big company's approval</b><em>Independent by hand, and says so on its own About screen.</em></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ─── the app's own words ───────────────────────────────── -->
+<section class="spec" id="spec">
+  <div class="wrap">
+    <p class="kick mut">Straight from the About screen</p>
+    <div class="quotes">
+      <blockquote>Independent open-source Android music player.<cite>01</cite></blockquote>
+      <blockquote>Based on the open-source Melo project.<cite>02</cite></blockquote>
+      <blockquote>Licensed under GNU GPL-3.0. You can read every line of it.<cite>03</cite></blockquote>
+      <blockquote>Not affiliated with Spotify, YouTube or Google.<cite>04</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <p class="sig">Dharmendra Verma</p>
+      <p class="fine">AHAM Music · v1.0.0 · GPL-3.0<br>Nothing on this page loads a tracker.</p>
+    </div>
+    <nav>
+      <a href="/">DHARMA</a>
+      <a href="https://github.com/dharma-labs/ahamusic" target="_blank" rel="noopener">Source</a>
+      <a href="https://github.com/dharma-labs/ahamusic/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="/aham/">AHAM →</a>
+    </nav>
+  </div>
+</footer>
+
+</main>
+
+<script src="/site.js"></script>
+<script src="/flight.js"></script>
+</body>
+</html>

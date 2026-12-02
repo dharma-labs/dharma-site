@@ -2,178 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DHARMA — AHAM &amp; AHAM Music</title>
-<meta name="description" content="Two Android apps by Dharmendra. AHAM, a quieter way to watch. AHAM Music, your music and nothing else. Private by design. One click, direct APK.">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHARMA — AHAM and AHAM Music, free for Android</title>
+<meta name="description" content="Two open-source Android apps by Dharmendra Verma. AHAM plays what you point it at. AHAM Music plays what you already own. Direct APK downloads, no accounts, no tracking.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dharma-labs-apps.vercel.app/">
+<meta property="og:title" content="DHARMA — AHAM & AHAM Music">
+<meta property="og:description" content="Two open-source Android apps. Direct APK downloads. No accounts, no trackers.">
+<meta property="og:image" content="/assets/og.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DHARMA — AHAM &amp; AHAM Music">
-<meta property="og:description" content="Two Android apps. Private by design. One click, direct APK.">
-<meta property="og:image" content="assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/og.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="page-home">
+<div class="grain" aria-hidden="true"></div>
 
-<div class="seam" aria-hidden="true"><i id="seamMark"></i></div>
-
-<header class="mast split">
-  <div class="mast-in">
-    <h1 class="straddle"><span>DHARMA</span></h1>
-    <p class="mast-sub"><span class="a">watch</span><span class="rule"></span><span class="b">listen</span></p>
-  </div>
+<header class="hud">
+  <span class="live"><b></b> DHARMA</span>
+  <span>two apps · one desk</span>
+  <a href="#doors">↓</a>
 </header>
 
 <main>
+<section class="gate">
+  <div class="wrap">
+    <p class="kick">Software by Dharmendra Verma</p>
+    <h1 class="wordmark"><span>DHARMA</span><i>अ</i></h1>
+    <p class="lede">Two Android apps, both free, both open to read. One watches what you want to watch. One plays what you already own. Neither is interested in who you are.</p>
+    <div class="gate-meta">
+      <span>0 trackers</span><span>0 accounts</span><span>0 subscriptions</span><span>GPL-3.0</span>
+    </div>
+  </div>
+</section>
 
-  <!-- ─── THE TWO DOORS ─────────────────────────────────── -->
-  <section class="band doors split" aria-label="Download">
-    <div class="band-in">
+<section class="doors" id="doors">
+  <div class="wrap">
+    <div class="door-lot">
 
-      <article class="side side-a">
-        <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 108 108" role="img">
-            <g fill="currentColor">
-              <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/>
-              <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/>
-              <path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
-              <path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
-              <path d="M52.6,32 h2.8 v44 h-2.8 z"/>
-              <path d="M52,33 C48,24 44,20 40,18 L41,16 C46,19 50,24 54,32 Z"/>
-              <path d="M56,33 C60,24 64,20 68,18 L67,16 C62,19 58,24 54,32 Z"/>
-            </g>
-          </svg>
+      <a class="door door-aham" href="/aham/">
+        <div class="door-sky"></div>
+        <svg class="door-fly" viewBox="0 0 108 92" aria-hidden="true">
+          <g class="wing l" fill="currentColor">
+            <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/>
+            <path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
+            <path d="M52,33 C48,24 44,20 40,18 L41,16 C46,19 50,24 54,32 Z" opacity=".8"/>
+          </g>
+          <g class="wing r" fill="currentColor">
+            <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/>
+            <path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
+            <path d="M56,33 C60,24 64,20 68,18 L67,16 C62,19 58,24 54,32 Z" opacity=".8"/>
+          </g>
+          <path fill="#EFF4FF" d="M52.6,28 h2.8 v50 h-2.8 z"/>
+        </svg>
+        <div class="door-body">
+          <p class="tag">Watch</p>
+          <h2 class="door-name">AHAM</h2>
+          <p class="door-say">It plays what you point it at, then forgets.</p>
+          <ul class="door-facts">
+            <li>v0.8 · 45 MB</li><li>Android 6.0+</li><li>background · pop-up · queue · download</li>
+          </ul>
+          <p class="door-go">Enter the night <i>→</i></p>
         </div>
-        <p class="deva">अहम्</p>
-        <h2 class="wordmark">AHAM</h2>
-        <p class="tag">A quieter way to watch.</p>
-        <a class="dl dl-a" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download>
-          <span class="dl-label">Download</span>
-          <span class="dl-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="spec">v0.8 · 45&nbsp;MB · Android 6.0+</p>
-        <img class="icon" src="assets/aham-launcher.png" width="48" height="48" alt="AHAM app icon">
-      </article>
+        <img class="door-shot" src="/assets/aham-2.jpeg" alt="" aria-hidden="true" loading="lazy">
+      </a>
 
-      <article class="side side-b">
-        <div class="mark mark-dots" aria-hidden="true">
-          <svg viewBox="72 60 144 152" role="img"><g fill="currentColor"><circle cx="105.50" cy="93.10" r="3.96" style="--i:0"/><circle cx="116.50" cy="93.10" r="3.96" style="--i:1"/><circle cx="127.50" cy="93.10" r="3.96" style="--i:2"/><circle cx="138.50" cy="93.10" r="3.96" style="--i:3"/><circle cx="182.50" cy="93.10" r="3.96" style="--i:4"/><circle cx="193.50" cy="93.10" r="3.96" style="--i:5"/><circle cx="204.50" cy="93.10" r="3.96" style="--i:6"/><circle cx="105.50" cy="103.68" r="3.96" style="--i:7"/><circle cx="116.50" cy="103.68" r="3.96" style="--i:8"/><circle cx="127.50" cy="103.68" r="3.96" style="--i:9"/><circle cx="138.50" cy="103.68" r="3.96" style="--i:10"/><circle cx="149.50" cy="103.68" r="3.96" style="--i:11"/><circle cx="182.50" cy="103.68" r="3.96" style="--i:12"/><circle cx="193.50" cy="103.68" r="3.96" style="--i:13"/><circle cx="204.50" cy="103.68" r="3.96" style="--i:14"/><circle cx="138.50" cy="114.26" r="3.96" style="--i:15"/><circle cx="149.50" cy="114.26" r="3.96" style="--i:16"/><circle cx="182.50" cy="114.26" r="3.96" style="--i:17"/><circle cx="193.50" cy="114.26" r="3.96" style="--i:18"/><circle cx="138.50" cy="124.84" r="3.96" style="--i:19"/><circle cx="149.50" cy="124.84" r="3.96" style="--i:20"/><circle cx="182.50" cy="124.84" r="3.96" style="--i:21"/><circle cx="193.50" cy="124.84" r="3.96" style="--i:22"/><circle cx="116.50" cy="135.42" r="3.96" style="--i:23"/><circle cx="127.50" cy="135.42" r="3.96" style="--i:24"/><circle cx="138.50" cy="135.42" r="3.96" style="--i:25"/><circle cx="149.50" cy="135.42" r="3.96" style="--i:26"/><circle cx="171.50" cy="135.42" r="3.96" style="--i:27"/><circle cx="182.50" cy="135.42" r="3.96" style="--i:28"/><circle cx="193.50" cy="135.42" r="3.96" style="--i:29"/><circle cx="83.50" cy="146.00" r="3.96" style="--i:30"/><circle cx="94.50" cy="146.00" r="3.96" style="--i:31"/><circle cx="127.50" cy="146.00" r="3.96" style="--i:32"/><circle cx="138.50" cy="146.00" r="3.96" style="--i:33"/><circle cx="149.50" cy="146.00" r="3.96" style="--i:34"/><circle cx="160.50" cy="146.00" r="3.96" style="--i:35"/><circle cx="171.50" cy="146.00" r="3.96" style="--i:36"/><circle cx="182.50" cy="146.00" r="3.96" style="--i:37"/><circle cx="193.50" cy="146.00" r="3.96" style="--i:38"/><circle cx="83.50" cy="156.58" r="3.96" style="--i:39"/><circle cx="94.50" cy="156.58" r="3.96" style="--i:40"/><circle cx="149.50" cy="156.58" r="3.96" style="--i:41"/><circle cx="160.50" cy="156.58" r="3.96" style="--i:42"/><circle cx="171.50" cy="156.58" r="3.96" style="--i:43"/><circle cx="182.50" cy="156.58" r="3.96" style="--i:44"/><circle cx="193.50" cy="156.58" r="3.96" style="--i:45"/><circle cx="94.50" cy="167.16" r="3.96" style="--i:46"/><circle cx="105.50" cy="167.16" r="3.96" style="--i:47"/><circle cx="149.50" cy="167.16" r="3.96" style="--i:48"/><circle cx="160.50" cy="167.16" r="3.96" style="--i:49"/><circle cx="182.50" cy="167.16" r="3.96" style="--i:50"/><circle cx="193.50" cy="167.16" r="3.96" style="--i:51"/><circle cx="94.50" cy="177.74" r="3.96" style="--i:52"/><circle cx="105.50" cy="177.74" r="3.96" style="--i:53"/><circle cx="116.50" cy="177.74" r="3.96" style="--i:54"/><circle cx="127.50" cy="177.74" r="3.96" style="--i:55"/><circle cx="138.50" cy="177.74" r="3.96" style="--i:56"/><circle cx="149.50" cy="177.74" r="3.96" style="--i:57"/><circle cx="182.50" cy="177.74" r="3.96" style="--i:58"/><circle cx="193.50" cy="177.74" r="3.96" style="--i:59"/><circle cx="105.50" cy="188.32" r="3.96" style="--i:60"/><circle cx="116.50" cy="188.32" r="3.96" style="--i:61"/><circle cx="127.50" cy="188.32" r="3.96" style="--i:62"/><circle cx="138.50" cy="188.32" r="3.96" style="--i:63"/><circle cx="149.50" cy="188.32" r="3.96" style="--i:64"/><circle cx="182.50" cy="188.32" r="3.96" style="--i:65"/><circle cx="193.50" cy="188.32" r="3.96" style="--i:66"/><circle cx="182.50" cy="198.90" r="3.96" style="--i:67"/><circle cx="193.50" cy="198.90" r="3.96" style="--i:68"/></g></svg>
+      <a class="door door-music" href="/aham-music/">
+        <div class="door-sky"></div>
+        <svg class="door-lotus" viewBox="0 0 120 86" aria-hidden="true">
+          <ellipse class="halo" cx="60" cy="66" rx="42" ry="14"/>
+          <g class="breathe">
+            <path class="petal" d="M60,72 C40,70 26,58 24,44 C38,50 54,60 60,72 Z"/>
+            <path class="petal" d="M60,72 C48,64 42,48 44,32 C54,44 60,58 60,72 Z"/>
+            <path class="petal" d="M60,72 C56,58 56,42 60,26 C64,42 64,58 60,72 Z"/>
+            <path class="petal" d="M60,72 C72,64 78,48 76,32 C66,44 60,58 60,72 Z"/>
+            <path class="petal" d="M60,72 C80,70 94,58 96,44 C82,50 66,60 60,72 Z"/>
+            <circle class="core" cx="60" cy="66" r="3.2"/>
+          </g>
+        </svg>
+        <div class="door-body">
+          <p class="tag">Listen</p>
+          <h2 class="door-name">AHAM Music</h2>
+          <p class="door-say">A quiet room for the songs you own.</p>
+          <ul class="door-facts">
+            <li>v1.0.0 · 53 MB</li><li>Android 8.0+</li><li>moods · synced lyrics · podcasts</li>
+          </ul>
+          <p class="door-go">Enter the pond <i>→</i></p>
         </div>
-        <p class="deva">अहम्</p>
-        <h2 class="wordmark">AHAM MUSIC</h2>
-        <p class="tag">Your music. Nothing else.</p>
-        <a class="dl dl-b" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download>
-          <span class="dl-label">Download</span>
-          <span class="dl-arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="spec">v1.0.0 · 53&nbsp;MB · Android 8.0+</p>
-        <img class="icon" src="assets/ahamusic-launcher.png" width="48" height="48" alt="AHAM Music app icon">
-      </article>
+        <img class="door-shot" src="/assets/music-5.jpeg" alt="" aria-hidden="true" loading="lazy">
+      </a>
 
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ─── THE INTERFACE ─────────────────────────────────── -->
-  <section class="band screens split" aria-labelledby="screens-h">
-    <div class="band-in">
-      <h2 id="screens-h" class="straddle straddle-sm"><span>Two interfaces</span></h2>
-
-      <div class="side side-a">
-        <div class="phone phone-a" aria-hidden="true">
-          <div class="p-bar">
-            <svg viewBox="0 0 108 108" class="p-mark"><g fill="currentColor"><path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/><path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/><path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/><path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/><path d="M52.6,32 h2.8 v44 h-2.8 z"/></g></svg>
-            <span class="p-word">AHAM</span>
-            <span class="p-glyph"></span>
-          </div>
-          <div class="p-tabs"><i class="on"></i><i></i><i></i><i></i></div>
-          <div class="p-feed">
-            <div class="p-item">
-              <div class="p-thumb"><span class="p-dur">6:13</span><span class="p-prog"></span></div>
-              <div class="p-lines"><i style="--w:88%"></i><i style="--w:52%"></i></div>
-            </div>
-            <div class="p-item">
-              <div class="p-thumb"><span class="p-dur">1:40:35</span></div>
-              <div class="p-lines"><i style="--w:74%"></i><i style="--w:38%"></i></div>
-            </div>
-            <div class="p-item">
-              <div class="p-thumb"><span class="p-dur">1:50</span></div>
-              <div class="p-lines"><i style="--w:81%"></i><i style="--w:44%"></i></div>
-            </div>
-          </div>
-          <div class="p-nav"><i class="on"></i><i></i><i></i><i></i></div>
-        </div>
-        <p class="cap">Monochrome editorial feed. One accent. Inverts with a single tap.</p>
-      </div>
-
-      <div class="side side-b">
-        <div class="phone phone-b" aria-hidden="true">
-          <div class="p-bar p-bar-b">
-            <span class="p-word">अहम्</span>
-            <span class="p-glyph p-glyph-b"></span>
-          </div>
-          <div class="p-art"><span></span></div>
-          <div class="p-now"><i style="--w:70%"></i><i style="--w:40%"></i></div>
-          <div class="p-slide"><span></span></div>
-          <div class="p-ctrl"><i></i><i class="big"></i><i></i></div>
-          <div class="p-queue">
-            <div class="p-row"><span class="p-rart"></span><i style="--w:62%"></i></div>
-            <div class="p-row"><span class="p-rart"></span><i style="--w:75%"></i></div>
-            <div class="p-row"><span class="p-rart"></span><i style="--w:54%"></i></div>
-          </div>
-        </div>
-        <p class="cap">Dot-matrix identity. Monochrome surfaces. The artwork supplies the colour.</p>
-      </div>
+<section class="same">
+  <div class="wrap">
+    <p class="kick mut">What they share</p>
+    <div class="same-rows">
+      <p><s>01</s> The APK is the download. No installer, no store account, no email.</p>
+      <p><s>02</s> Every line of both apps is public under GNU GPL-3.0.</p>
+      <p><s>03</s> Neither one reports to anyone. This site loads no analytics either.</p>
     </div>
-  </section>
-
-  <!-- ─── PRIVATE BY DESIGN ─────────────────────────────── -->
-  <section class="band private split" aria-labelledby="private-h">
-    <div class="band-in">
-      <h2 id="private-h" class="straddle"><span>Private by design</span></h2>
-
-      <div class="side side-a">
-        <ul class="claims">
-          <li>No account on any service.</li>
-          <li>No Google Play Services.</li>
-          <li>Source is GPL-3.0. Read it.</li>
-        </ul>
-      </div>
-      <div class="side side-b">
-        <ul class="claims">
-          <li>No analytics SDK is bundled.</li>
-          <li>No ad ID. No trackers.</li>
-          <li>Only the traffic your sources answer.</li>
-        </ul>
-      </div>
+    <div class="same-links">
+      <a class="dl ghost" href="https://github.com/dharma-labs" target="_blank" rel="noopener">All repositories</a>
     </div>
-  </section>
+  </div>
+</section>
 
-</main>
-
-<footer class="foot split">
-  <div class="foot-in">
-    <div class="foot-cols">
-      <div class="side side-a">
-        <a class="src" href="https://github.com/dharma-labs/ahamm">AHAM source</a>
-        <p class="fine">GPL-3.0-or-later · a modified NewPipe client</p>
-      </div>
-      <div class="side side-b">
-        <a class="src" href="https://github.com/dharma-labs/ahamusic">AHAM Music source</a>
-        <p class="fine">GPL-3.0-or-later · built on the open-source Melo project</p>
-      </div>
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <p class="sig">Dharmendra Verma</p>
+      <p class="fine">AHAM · AHAM Music · both open source<br>Made alone, at night, on one machine.</p>
     </div>
-    <p class="straddle foot-by"><span>Built by Dharmendra</span></p>
-    <p class="straddle foot-mark"><span>DHARMA</span></p>
+    <nav>
+      <a href="/aham/">AHAM</a>
+      <a href="/aham-music/">AHAM Music</a>
+      <a href="https://github.com/dharma-labs" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </footer>
-
-<script src="site.js"></script>
+</main>
 </body>
 </html>

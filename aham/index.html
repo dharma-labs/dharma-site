@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHAM — a video player that asks nothing · DHARMA</title>
+<meta name="description" content="AHAM plays what you point it at. No account, no feed, no tracker. Free and open source for Android 6.0+. Download the APK directly.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dharma-labs-apps.vercel.app/aham/">
+<meta property="og:title" content="AHAM — a video player that asks nothing">
+<meta property="og:description" content="No account. No feed. No one keeping a file on you. Free and open source for Android.">
+<meta property="og:image" content="/assets/og.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/aham.css">
+</head>
+<body class="page-aham">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="back" href="/"><i>←</i> DHARMA</a>
+  <span class="live"><b></b> AHAM · v0.8</span>
+  <a href="/aham-music/">AHAM&nbsp;MUSIC&nbsp;→</a>
+</header>
+
+<main>
+
+<!-- ─── the world ─────────────────────────────────────────── -->
+<section class="world" id="world">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <div class="ridge far" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#0D1120" d="M0,150 C120,120 210,90 320,104 C430,118 500,66 620,58 C740,50 800,104 920,110 C1040,116 1120,72 1240,66 C1330,62 1390,96 1440,110 L1440,220 L0,220 Z"/></svg>
+  </div>
+  <div class="ridge mid" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#0A0D17" d="M0,140 C140,150 200,110 330,116 C460,122 520,158 660,152 C800,146 850,104 980,112 C1110,120 1180,156 1300,150 C1370,147 1410,132 1440,126 L1440,200 L0,200 Z"/></svg>
+  </div>
+  <div class="ridge near" aria-hidden="true">
+    <svg viewBox="0 0 1440 170" preserveAspectRatio="none"><path fill="#070911" d="M0,132 C160,140 260,116 400,124 C540,132 600,158 760,150 C920,142 990,118 1140,128 C1290,138 1370,150 1440,144 L1440,170 L0,170 Z"/></svg>
+  </div>
+  <div class="mist" aria-hidden="true"></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+
+  <svg class="bfly" id="heroFly" viewBox="0 0 108 92" style="--w:clamp(112px,15vw,172px)" aria-hidden="true">
+    <g class="wing l" fill="currentColor" opacity=".93">
+      <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/>
+      <path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
+      <path d="M52,33 C48,24 44,20 40,18 L41,16 C46,19 50,24 54,32 Z" opacity=".8"/>
+    </g>
+    <g class="wing r" fill="currentColor" opacity=".93">
+      <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/>
+      <path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
+      <path d="M56,33 C60,24 64,20 68,18 L67,16 C62,19 58,24 54,32 Z" opacity=".8"/>
+    </g>
+    <path class="body" fill="#EFF4FF" d="M52.6,28 h2.8 v50 h-2.8 z"/>
+  </svg>
+
+  <div class="wrap world-copy">
+    <p class="kick">अहम् · AHAM</p>
+    <h1 class="display"><span>A butterfly</span><span class="l2">doesn't ask.</span></h1>
+    <p class="lede">It plays what you point it at — a link, a video, a stream. No account to open it, no feed to sell you, nobody keeping a file on what you watched.</p>
+    <div class="world-meta">
+      <span><b>v0.8</b> release</span>
+      <span><b>45</b> MB</span>
+      <span><b>Android</b> 6.0 +</span>
+      <span><b>GPL-3.0</b> open source</span>
+    </div>
+  </div>
+
+  <div class="scrollcue" aria-hidden="true">follow it<i></i></div>
+</section>
+
+<!-- ─── the flight ────────────────────────────────────────── -->
+<section class="flight" id="flight" aria-label="How AHAM behaves">
+  <div class="stage">
+    <svg class="trail" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6E7FB8" stop-opacity=".15"/>
+          <stop offset="60%" stop-color="#BFD2F2" stop-opacity=".8"/>
+          <stop offset="100%" stop-color="#F4F8FF"/>
+        </linearGradient>
+      </defs>
+      <path class="trail-ghost" d="M40,690 C250,640 210,420 420,400 C640,378 640,590 830,540 C1010,492 940,250 1160,150"/>
+      <path class="trail-live" id="trailLive" d="M40,690 C250,640 210,420 420,400 C640,378 640,590 830,540 C1010,492 940,250 1160,150"/>
+    </svg>
+    <svg class="bfly" id="flyPath" viewBox="0 0 108 92" style="--w:clamp(74px,8vw,104px)" aria-hidden="true">
+      <g class="wing l" fill="currentColor" opacity=".93">
+        <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/>
+        <path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
+        <path d="M52,33 C48,24 44,20 40,18 L41,16 C46,19 50,24 54,32 Z" opacity=".8"/>
+      </g>
+      <g class="wing r" fill="currentColor" opacity=".93">
+        <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/>
+        <path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
+        <path d="M56,33 C60,24 64,20 68,18 L67,16 C62,19 58,24 54,32 Z" opacity=".8"/>
+      </g>
+      <path class="body" fill="#EFF4FF" d="M52.6,28 h2.8 v50 h-2.8 z"/>
+    </svg>
+    <div class="veil" aria-hidden="true"></div>
+
+    <div class="acts">
+      <div class="act a1" data-at="0" data-span=".38">
+        <p class="n">I</p>
+        <h3>It lands where you point it.</h3>
+        <p>Paste a link or type a name. AHAM finds the video and plays it — search, suggestions and results all live on your phone, not in a profile.</p>
+      </div>
+      <div class="act a2" data-at=".33" data-span=".38">
+        <p class="n">II</p>
+        <h3>It flies when you stop looking.</h3>
+        <p>Send it to the background and keep listening, or pop it into a small window over any other app. Queue a whole channel with auto-enqueue on and walk away.</p>
+      </div>
+      <div class="act a3" data-at=".66" data-span=".45">
+        <p class="n">III</p>
+        <h3>It leaves no footprints.</h3>
+        <p>No sign-in, no ad SDK, no telemetry phoning home. Bookmarks and downloads are yours to keep; everything else is gone when you close it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── get it ────────────────────────────────────────────── -->
+<section class="get" id="get">
+  <div class="wrap split">
+    <div>
+      <p class="kick">Take it</p>
+      <h2 class="h2">One press. The APK, straight from the release.</h2>
+      <p class="lede">No store page, no installer wrapper, no email required. The button below points at the signed build on GitHub and the download starts immediately.</p>
+      <div class="cta">
+        <a class="dl" href="https://github.com/dharma-labs/ahamm/releases/download/v0.8/AHAM-0.8-debug.apk" download>
+          <span class="arw">↓</span><span class="lbl">Download AHAM</span><span class="sz">45 MB</span>
+        </a>
+        <a class="dl ghost" href="https://github.com/dharma-labs/ahamm" target="_blank" rel="noopener">Source</a>
+      </div>
+      <p class="dl-note">Android 6.0+ · allow "install unknown apps" when asked</p>
+    </div>
+
+    <dl class="sheet" id="specSheet">
+      <div class="row"><dt>Version</dt><dd><b>0.8</b> — latest release</dd></div>
+      <div class="row"><dt>File</dt><dd>AHAM-0.8-debug.apk · 45 MB</dd></div>
+      <div class="row"><dt>Requires</dt><dd>Android 6.0 (API 23) or newer</dd></div>
+      <div class="row"><dt>Architecture</dt><dd>arm64-v8a, armeabi-v7a</dd></div>
+      <div class="row"><dt>Permissions</dt><dd>Internet, storage for downloads</dd></div>
+      <div class="row"><dt>Licence</dt><dd>GNU GPL-3.0</dd></div>
+      <div class="row"><dt>Repo</dt><dd>dharma-labs/ahamm</dd></div>
+    </dl>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ─── screens ───────────────────────────────────────────── -->
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">Inside</p>
+        <h2 class="h2" style="margin-top:14px">Four screens. That's the app.</h2>
+      </div>
+      <p class="hint">drag <i></i></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="reel reel-aham">
+      <div class="shot rv">
+        <figure><img src="/assets/aham-1.jpeg" alt="AHAM player in the light theme" loading="lazy" width="718" height="1436"></figure>
+        <figcaption><b>01</b> Daylight — playing, with queue one swipe away</figcaption>
+      </div>
+      <div class="shot rv d1">
+        <figure><img src="/assets/aham-2.jpeg" alt="AHAM player in the dark theme" loading="lazy" width="718" height="1430"></figure>
+        <figcaption><b>02</b> Night — the same screen, no blue glare</figcaption>
+      </div>
+      <div class="shot rv d2">
+        <figure><img src="/assets/aham-3.jpeg" alt="AHAM search results" loading="lazy" width="718" height="1425"></figure>
+        <figcaption><b>03</b> Search — results, not a feed</figcaption>
+      </div>
+      <div class="shot rv d3">
+        <figure><img src="/assets/aham-4.jpeg" alt="AHAM search suggestions" loading="lazy" width="720" height="1437"></figure>
+        <figcaption><b>04</b> Suggestions while you type</figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── what it does ──────────────────────────────────────── -->
+<section class="does" id="does">
+  <div class="wrap">
+    <p class="kick">The deal</p>
+    <h2 class="h2">What it does, and what it refuses.</h2>
+    <div class="grid-2" style="margin-top:44px">
+      <div>
+        <span class="blocklabel hot">Does</span>
+        <ul class="tick">
+          <li><s>+</s><div><b>Plays the thing you asked for</b><em>Video, or audio only, from the link you opened.</em></div></li>
+          <li><s>+</s><div><b>Keeps going behind you</b><em>Background playback so the screen can sleep.</em></div></li>
+          <li><s>+</s><div><b>Pops out a small window</b><em>Watch over a document, a chat, a browser tab.</em></div></li>
+          <li><s>+</s><div><b>Builds a queue you control</b><em>Auto-enqueue a channel, then reorder or clear it by hand.</em></div></li>
+          <li><s>+</s><div><b>Downloads to your storage</b><em>Choose quality, keep the file, take it anywhere.</em></div></li>
+          <li><s>+</s><div><b>Bookmarks and explores</b><em>Home, Explore, Library. Three tabs, no more.</em></div></li>
+        </ul>
+      </div>
+      <div>
+        <span class="blocklabel">Refuses</span>
+        <ul class="tick">
+          <li class="no"><s>××</s><div><b>An account</b><em>There is nothing to register and nothing to sync.</em></div></li>
+          <li class="no"><s>××</s><div><b>Ad SDKs</b><em>No advertising library is compiled into the app.</em></div></li>
+          <li class="no"><s>××</s><div><b>Analytics</b><em>No crash reporter, no telemetry beacon, no fingerprinting.</em></div></li>
+          <li class="no"><s>××</s><div><b>A recommendation engine</b><em>It will not guess what you want next.</em></div></li>
+          <li class="no"><s>××</s><div><b>Notifications</b><em>It stays quiet until you open it.</em></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ─── fine print ────────────────────────────────────────── -->
+<section class="spec" id="spec">
+  <div class="wrap">
+    <p class="kick mut">Worth knowing</p>
+    <div class="note" style="margin-top:20px">
+      <b>v0.8 is a debug-signed build.</b> It installs and runs normally, but it can't be upgraded in place by a later release-signed build — uninstall first when that happens. AHAM is an independent, open-source project by Dharmendra Verma, forked from NewPipe; it is not affiliated with, or endorsed by, any video platform.
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <div>
+      <p class="sig">Dharmendra Verma</p>
+      <p class="fine">AHAM · v0.8 · GPL-3.0<br>Nothing on this page loads a tracker.</p>
+    </div>
+    <nav>
+      <a href="/">DHARMA</a>
+      <a href="https://github.com/dharma-labs/ahamm" target="_blank" rel="noopener">Source</a>
+      <a href="https://github.com/dharma-labs/ahamm/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="/aham-music/">AHAM Music →</a>
+    </nav>
+  </div>
+</footer>
+
+</main>
+
+<script src="/site.js"></script>
+<script src="/flight.js"></script>
+</body>
+</html>
