@@ -1,5 +1,5 @@
-/* AHAM MUSIC — a glowing pond at night: flowers on the bank, a river running
-   through the story, the whole sky reflected in the water. */
+/* AHAM MUSIC — a glowing pond at night: flowers on the bank, the whole sky
+   reflected in the water. The page's one motion moment is the अ breathing. */
 
 /* AHAM Music's own dark is the --bg token in styles.css, so the theme layer can move it. */
 
@@ -103,50 +103,7 @@
 @keyframes cue{to{top:110%}}
 @media (max-width:760px){.scrollcue{display:none}}
 
-/* ============ 2. the river ============ */
-.flight{position:relative;height:360vh;z-index:5}
-.flight .stage{position:sticky;top:0;height:100svh;overflow:hidden;
-  background:linear-gradient(180deg,#0A0807 0%,#080706 42%,#0C0908 100%)}
-.flight .trail{position:absolute;inset:0;z-index:1;width:100%;height:100%}
-.flight .trail path{fill:none}
-.trail-ghost{stroke:rgba(246,199,154,.10);stroke-width:1;stroke-dasharray:2 8;stroke-linecap:round}
-.trail-live{stroke:url(#riverGrad);stroke-width:1.6;stroke-linecap:round}
-.flight .bankglow{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;
-  background:radial-gradient(58% 100% at 26% 108%,rgba(142,75,52,.16),transparent 68%);filter:blur(34px)}
-
-/* the seed of light that travels the river */
-.drifter{
-  position:absolute;z-index:6;left:var(--lx,50%);top:var(--ly,50%);width:var(--w,20px);height:var(--w,20px);
-  transform:translate(var(--ox,0px),var(--oy,0px)) translate(-50%,-50%);will-change:transform}
-.drifter.track{left:0;top:0}
-.drifter .core{display:block;width:100%;height:100%;border-radius:50%;
-  background:radial-gradient(circle,#FFFBF3 0 26%,rgba(246,199,154,.95) 42%,rgba(217,138,95,.4) 64%,transparent 80%);
-  filter:drop-shadow(0 0 8px rgba(255,226,190,.95)) drop-shadow(0 0 26px rgba(246,199,154,.7)) drop-shadow(0 0 60px rgba(217,138,95,.45))}
-.drifter::before{content:"";position:absolute;inset:-140%;border-radius:50%;
-  background:radial-gradient(circle,rgba(246,199,154,.16),transparent 58%);animation:breathe 3.4s ease-in-out infinite alternate}
-
-.acts{position:absolute;inset:0;z-index:3}
-.act{position:absolute;width:min(372px,74vw);opacity:0;transform:translateY(26px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.act.on{opacity:1;transform:none}
-.act .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);opacity:.85}
-.act h3{font-family:var(--disp);font-weight:600;font-stretch:92%;letter-spacing:-.028em;
-  font-size:clamp(24px,2.7vw,36px);line-height:1.05;margin:12px 0 12px;
-  text-shadow:0 0 22px rgba(8,7,6,.92),0 0 46px rgba(8,7,6,.7)}
-.act p{color:var(--bone-dim);font-size:15px;line-height:1.65;text-shadow:0 0 18px rgba(8,7,6,.95),0 0 40px rgba(8,7,6,.75)}
-.act.a1{top:12%;left:8%}
-.act.a2{top:19%;right:8%;text-align:right}
-.act.a3{bottom:8%;left:10%}
-.act.a4{bottom:6%;right:12%;text-align:right}
-@media (max-width:760px){
-  .flight{height:290vh}
-  .act{width:82vw}
-  .act h3{font-size:22px}
-  .act p{font-size:14px}
-  .act.a1{top:6%}.act.a2{top:38%}.act.a3{bottom:30%;left:8%}.act.a4{bottom:22%;right:8%}
-}
-
-/* ============ 3. get it ============ */
+/* ============ 2. get it ============ */
 .get{padding:clamp(84px,13vw,160px) 0 clamp(60px,8vw,100px);position:relative}
 .get::before{content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(46% 56% at 84% 20%,rgba(217,138,95,.10),transparent 70%)}

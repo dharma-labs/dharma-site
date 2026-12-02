@@ -114,21 +114,27 @@ button{font:inherit}
   color:var(--bone-dim);
 }
 .hud a:hover{color:var(--bone)}
-.hud .back{display:inline-flex;align-items:center;gap:9px}
-.hud .back i{font-style:normal;transition:transform .3s var(--ease)}
-.hud .back:hover i{transform:translateX(-4px)}
-.hud .live{display:inline-flex;align-items:center;gap:8px;color:var(--bone)}
-.hud .live b{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.6s infinite}
-@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
-/* the read in the middle is data, so it stays mono — and it sits in glass */
-.hud .hud-tag{
-  display:inline-flex;align-items:center;gap:10px;padding:7px 15px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--bone-far);border-radius:var(--pill);
-  background:var(--glass-bg);box-shadow:0 0 0 1px var(--hair);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-}
-.hud .hud-tag b{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 2.6s infinite}
+.hud .live{display:inline-flex;align-items:center;gap:10px;color:var(--bone)}
+/* the site mark is the same insect as the hero and the favicon, shrunk to 24px,
+   so it loses the antennae and the wing veins — at this size they turn to mud */
+.mark-fly{width:24px;height:21px;flex:0 0 auto;color:var(--accent);
+  filter:drop-shadow(0 0 7px rgba(var(--accent-rgb),.75)) drop-shadow(0 0 20px rgba(var(--accent-rgb),.3));
+  transition:transform .5s var(--ease),filter .5s var(--ease)}
+.hud .live:hover .mark-fly{transform:translateY(-2px) rotate(-7deg);
+  filter:drop-shadow(0 0 11px rgba(var(--accent-rgb),.95)) drop-shadow(0 0 28px rgba(var(--accent-rgb),.45))}
+.mark-fly .body{fill:var(--bone)}
+/* three destinations, held dead centre in the chrome on every page — the HUD's
+   left and right halves differ in width between the gate and the app pages, so
+   flex spacing would park it off-axis; the page you are on keeps the accent */
+.hud-nav{position:absolute;left:50%;translate:-50% 0;display:flex;align-items:center;
+  gap:clamp(14px,1.8vw,26px);padding:8px 18px;border-radius:var(--pill);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--bone-far);background:var(--glass-bg);box-shadow:0 0 0 1px var(--hair);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+@media (max-width:1080px){.hud-nav{position:static;translate:0 0}}
+.hud-nav a{transition:color .3s var(--ease)}
+.hud-nav a:hover{color:var(--bone)}
+.hud-nav a[aria-current]{color:var(--accent)}
 
 /* The world turns half a circle. One gesture, no icon set, no emoji. */
 .theme{
@@ -376,15 +382,15 @@ section{position:relative}
 @media (max-width:760px){
   .grid-2{grid-template-columns:1fr;gap:34px}
   .sheet .row{grid-template-columns:1fr;gap:4px}
-  .hud{font-size:11.5px;padding:12px var(--gut)}
-  .hud .hud-tag{display:none}
+  /* a phone cannot hold mark, nav and dial on one line, so the nav drops to a
+     second row of the HUD and the chrome grows downward instead of shrinking */
+  .hud{flex-wrap:wrap;align-items:center;gap:10px 0;padding:11px var(--gut) 9px;font-size:11.5px}
+  .hud-nav{order:3;flex-basis:100%;justify-content:center;gap:16px;padding:7px 14px;font-size:10px;letter-spacing:.1em}
   .hud-right{gap:9px}
   /* a thumb cannot reach two buttons side by side: one press per row */
   .cta{flex-direction:column;align-items:stretch;gap:10px;max-width:320px;margin-inline:auto}
   .cta .dl{justify-content:center}
 }
-/* below this the HUD has room for the name and the dial, nothing else */
-@media (max-width:560px){.hud-right a{display:none}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -431,7 +437,7 @@ section{position:relative}
 @media (max-width:760px){
   /* on a phone the sheet keeps a visible gap on all four sides too — the
      desk metaphor is the design, and edge-to-edge would erase it */
-  .desk{width:calc(100% - 20px);margin:64px auto 16px;border-radius:var(--r2)}
+  .desk{width:calc(100% - 20px);margin:calc(env(safe-area-inset-top,0px) + 104px) auto 16px;border-radius:var(--r2)}
   .gate{padding-top:clamp(56px,13vh,86px)}
   .gate-cta{flex-direction:column;align-items:stretch;gap:10px;max-width:320px;width:100%}
   .gate-cta .dl{justify-content:center}
@@ -497,8 +503,13 @@ section{position:relative}
 .door:hover::after{opacity:.7}
 
 .same{padding:clamp(60px,9vw,130px) 0 clamp(20px,4vw,50px)}
+/* the three rows only ever fill the left two thirds of the sheet, so the way
+   out of the page belongs in the empty right half, not under the panel */
 .same-rows{margin-top:26px;padding:8px 24px;border-radius:var(--r2);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);
+  align-items:start;
   background:var(--glass-bg);box-shadow:0 0 0 1px var(--hair)}
+.same-list{min-width:0}
 .same-rows p{
   display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:baseline;
   padding:18px 0;border-bottom:1px solid var(--hair-soft);
@@ -506,7 +517,11 @@ section{position:relative}
 }
 .same-rows p:last-child{border-bottom:0}
 .same-rows s{text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--accent);opacity:.8}
-.same-links{margin-top:34px}
+.same-rows>.dl{align-self:start;margin-top:clamp(40px,6vw,66px)}
+@media (max-width:760px){
+  .same-rows{grid-template-columns:1fr}
+  .same-rows>.dl{margin-top:4px;justify-self:start}
+}
 
 /* ---------- who we are ---------- */
 /* The one place on the site that argues instead of describes, so it is the one

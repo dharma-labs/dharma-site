@@ -52,16 +52,6 @@ html[data-theme="light"] .bfly{
 /* on a dawn sky the insect reads as shade, not as a filled silhouette */
 html[data-theme="light"] .bfly .wing{opacity:.6}
 html[data-theme="light"] .bfly .body{fill:var(--accent-hot)}
-html[data-theme="light"] .page-aham .flight .stage{
-  background:linear-gradient(180deg,#F2F5FB 0%,#E8EDF6 46%,#DFE6F2 100%)}
-html[data-theme="light"] .page-aham .veil{
-  background:radial-gradient(64% 48% at 50% 50%,transparent 40%,rgba(255,255,255,.6) 100%)}
-html[data-theme="light"] .page-aham .trail-ghost{stroke:rgba(20,30,50,.22)}
-html[data-theme="light"] #trailGrad stop:first-child{stop-color:#8FA3CE;stop-opacity:.25}
-html[data-theme="light"] #trailGrad stop:last-child{stop-color:#22365F}
-html[data-theme="light"] .page-aham .act h3,
-html[data-theme="light"] .page-aham .act p{
-  text-shadow:0 0 16px rgba(246,249,253,.96),0 0 40px rgba(246,249,253,.85)}
 html[data-theme="light"] .page-aham .get::before{
   background:radial-gradient(52% 60% at 16% 26%,rgba(63,86,136,.10),transparent 70%)}
 
@@ -95,20 +85,6 @@ html[data-theme="light"] .petal-motes i{background:radial-gradient(circle,#FFFFF
 html[data-theme="light"] .mark{
   text-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent),
               0 0 46px color-mix(in srgb,var(--accent) 14%,transparent)}
-html[data-theme="light"] .page-music .flight .stage{
-  background:linear-gradient(180deg,#F8F3EA 0%,#F1E8DB 44%,#E9DECD 100%)}
-html[data-theme="light"] .page-music .bankglow{
-  background:radial-gradient(58% 100% at 26% 108%,rgba(168,81,42,.14),transparent 68%)}
-html[data-theme="light"] .page-music .trail-ghost{stroke:rgba(60,34,16,.20)}
-html[data-theme="light"] #riverGrad stop:first-child{stop-color:#D89A76;stop-opacity:.3}
-html[data-theme="light"] #riverGrad stop:last-child{stop-color:#7A3A1C}
-html[data-theme="light"] .drifter .core{
-  background:radial-gradient(circle,#FFFFFF 0 26%,rgba(168,81,42,.95) 42%,rgba(168,81,42,.4) 64%,transparent 80%);
-  filter:drop-shadow(0 0 8px rgba(168,81,42,.55)) drop-shadow(0 0 26px rgba(168,81,42,.28))}
-html[data-theme="light"] .drifter::before{background:radial-gradient(circle,rgba(168,81,42,.16),transparent 58%)}
-html[data-theme="light"] .page-music .act h3,
-html[data-theme="light"] .page-music .act p{
-  text-shadow:0 0 16px rgba(250,247,241,.96),0 0 40px rgba(250,247,241,.85)}
 html[data-theme="light"] .page-music .get::before{
   background:radial-gradient(46% 56% at 84% 20%,rgba(168,81,42,.10),transparent 70%)}
 

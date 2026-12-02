@@ -23,10 +23,18 @@
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hud">
-  <a class="back" href="/"><i>←</i> DHARMA</a>
-  <span class="hud-tag"><b></b> AHAM Music · v1.0.0</span>
+  <a class="live" href="/" aria-label="DHARMA, home">
+    <svg class="mark-fly" viewBox="0 0 108 92" aria-hidden="true"><g fill="currentColor">
+      <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/><path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
+      <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/><path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
+    </g><path class="body" d="M52.4,26 h3.2 v54 h-3.2 z"/></svg>
+    DHARMA</a>
+  <nav class="hud-nav" aria-label="This site">
+    <a href="/aham/">AHAM</a>
+    <a href="/aham-music/" aria-current="page">AHAM Music</a>
+    <a href="/#about">About Us</a>
+  </nav>
   <span class="hud-right">
-    <a class="dl dl-sm ghost" href="/aham/">AHAM</a>
     <a class="dl dl-sm hud-dl" href="https://github.com/dharma-labs/ahamusic/releases/download/v1.0.0/AHAM-Music-1.0.0.apk" download><span class="arw">↓</span><span class="lbl">Download</span></a>
     <button class="theme" type="button" aria-label="Switch theme"><i class="dial" aria-hidden="true"></i></button>
   </span>
@@ -118,48 +126,6 @@
     <div class="pv-bar">
       <div class="pv-dots" role="tablist" aria-label="Choose a screen"></div>
       <p class="pv-count mono">1 / 7</p>
-    </div>
-  </div>
-</section>
-
-<!-- ─── the river ─────────────────────────────────────────── -->
-<section class="flight" id="flight" aria-label="How AHAM Music behaves">
-  <div class="stage">
-    <div class="bankglow" aria-hidden="true"></div>
-    <svg class="trail" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#8E4B34" stop-opacity=".16"/>
-          <stop offset="58%" stop-color="#D98A5F" stop-opacity=".85"/>
-          <stop offset="100%" stop-color="#F6C79A"/>
-        </linearGradient>
-      </defs>
-      <path class="trail-ghost" d="M20,560 C220,556 250,400 450,392 C650,384 640,560 830,520 C1010,482 950,240 1180,170"/>
-      <path class="trail-live" d="M20,560 C220,556 250,400 450,392 C650,384 640,560 830,520 C1010,482 950,240 1180,170"/>
-    </svg>
-    <div class="drifter" style="--w:clamp(22px,3vw,40px)"><span class="core"></span></div>
-
-    <div class="acts">
-      <div class="act a1" data-at="0" data-span=".30">
-        <p class="n">I</p>
-        <h3>A pond keeps whatever falls into it.</h3>
-        <p>Songs, albums, artists, folders, downloads. Indexed on the device and nowhere else. It needs storage, not your email.</p>
-      </div>
-      <div class="act a2" data-at=".24" data-span=".30">
-        <p class="n">II</p>
-        <h3>There is a mood for the evening.</h3>
-        <p>Explore opens as a grid of moods and moments: Romance, Relax, Feel good. Podcasts are filed by topic when you want a voice instead of a song.</p>
-      </div>
-      <div class="act a3" data-at=".49" data-span=".30">
-        <p class="n">III</p>
-        <h3>The words arrive on the beat.</h3>
-        <p>Synced lyrics scroll in time, with a static mode for when you would rather just read them. Elapsed and remaining, right where you look.</p>
-      </div>
-      <div class="act a4" data-at=".74" data-span=".35">
-        <p class="n">IV</p>
-        <h3>It glows, and then it stops.</h3>
-        <p>One warm colour in a near-black room. No badge, no feed, no message you didn't start. Close it and the pond is still.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -263,7 +229,6 @@
 </div>
 
 <script src="/site.js"></script>
-<script src="/flight.js"></script>
 <script src="/carousel.js"></script>
 </body>
 </html>

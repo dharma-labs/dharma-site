@@ -22,12 +22,18 @@
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hud">
-  <span class="live"><b></b> DHARMA</span>
-  <span class="hud-tag">two apps · one desk</span>
-  <span class="hud-right">
-    <a class="dl dl-sm ghost" href="#doors">Both doors</a>
-    <button class="theme" type="button" aria-label="Switch theme"><i class="dial" aria-hidden="true"></i></button>
-  </span>
+  <a class="live" href="/" aria-label="DHARMA, home">
+    <svg class="mark-fly" viewBox="0 0 108 92" aria-hidden="true"><g fill="currentColor">
+      <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/><path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
+      <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/><path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
+    </g><path class="body" d="M52.4,26 h3.2 v54 h-3.2 z"/></svg>
+    DHARMA</a>
+  <nav class="hud-nav" aria-label="This site">
+    <a href="/aham/">AHAM</a>
+    <a href="/aham-music/">AHAM Music</a>
+    <a href="/#about">About Us</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch theme"><i class="dial" aria-hidden="true"></i></button>
 </header>
 
 <main class="desk">
@@ -94,11 +100,13 @@
   <div class="wrap">
     <p class="kick mut">What they share</p>
     <div class="same-rows">
-      <p><s>01</s> The APK is the download. No installer, no store account, no email.</p>
-      <p><s>02</s> Every line of both apps is public under GNU GPL-3.0.</p>
-      <p><s>03</s> Both are built from forks I could read, and I publish what I change.</p>
-    </div>
-    <div class="same-links">
+      <div class="same-list">
+        <p><s>01</s> The APK is the download. No installer, no store account, no email.</p>
+        <p><s>02</s> Every line of both apps is public under GNU GPL-3.0.</p>
+        <p><s>03</s> Both are built from forks I could read, and I publish what I change.</p>
+      </div>
+      <!-- the rows only ever fill the left two thirds, so the way out of the
+           page lives in the empty right half of the same sheet -->
       <a class="dl ghost" href="https://github.com/dharma-labs" target="_blank" rel="noopener">All repositories</a>
     </div>
   </div>

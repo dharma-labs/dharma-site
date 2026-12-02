@@ -1,6 +1,6 @@
 /* AHAM — a glowing butterfly crossing a dreamy night
-   The page's single dramatic motion moment is the flight: the insect tracks
-   an SVG path as you scroll, and the story text arrives at its waypoints. */
+   The page's one motion moment is the insect itself: it flaps, drifts toward
+   the pointer, and the night sky and motes breathe behind it. */
 
 /* AHAM's own dark is the --bg token in styles.css, so the theme layer can move it. */
 
@@ -92,7 +92,6 @@
   will-change:transform;
   filter:drop-shadow(0 0 9px rgba(214,228,255,.75)) drop-shadow(0 0 34px rgba(140,166,225,.42)) drop-shadow(0 0 80px rgba(110,127,184,.28));
 }
-.bfly.track{left:0;top:0}
 .bfly .wing{transform-box:view-box;transform-origin:54px 46px;animation:flap 1.05s ease-in-out infinite}
 .bfly .wing.l{animation-delay:-.04s}
 @keyframes flap{0%,100%{transform:scaleX(1) skewY(0deg)}46%{transform:scaleX(.36) skewY(3.5deg)}}
@@ -102,47 +101,7 @@
 #heroFly{animation:bob 7.5s ease-in-out infinite}
 @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-16px}}
 
-/* ============ 2. the flight (scrollytelling) ============ */
-.flight{position:relative;height:340vh;z-index:5}
-.flight .stage{
-  position:sticky;top:0;height:100svh;overflow:hidden;
-  background:linear-gradient(180deg,#070911 0%,#080B13 22%,#070910 52%,#08090C 100%);
-}
-.flight .trail{position:absolute;inset:0;z-index:1;width:100%;height:100%}
-.flight .trail path{fill:none}
-.trail-ghost{stroke:rgba(242,239,231,.085);stroke-width:1;stroke-dasharray:2 7;stroke-linecap:round}
-.trail-live{stroke:url(#trailGrad);stroke-width:1.4;stroke-linecap:round}
-#flyPath{color:var(--accent)}
-.acts{position:absolute;inset:0;z-index:3}
-.act{
-  position:absolute;width:min(370px,74vw);opacity:0;transform:translateY(26px);
-  transition:opacity .8s var(--ease),transform .8s var(--ease);
-}
-.act.on{opacity:1;transform:none}
-.act .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);opacity:.85}
-.act h3{font-family:var(--disp);font-weight:600;font-stretch:92%;letter-spacing:-.028em;
-  font-size:clamp(24px,2.7vw,36px);line-height:1.05;margin:12px 0 12px;
-  text-shadow:0 0 22px rgba(6,7,12,.95),0 0 48px rgba(6,7,12,.72)}
-.act p{color:var(--bone-dim);font-size:15px;line-height:1.65;
-  text-shadow:0 0 18px rgba(6,7,12,.95),0 0 42px rgba(6,7,12,.78)}
-.act.a1{top:14%;left:8%}
-.act.a2{top:15%;right:8%;text-align:right}
-.act.a3{bottom:4%;left:12%}
-/* a phone scroll is a flick, not a read: fewer screens to push through,
-   and the copy kept clear of the bar under the thumb */
-@media (max-width:760px){
-  .flight{height:250vh}
-  .act{width:80vw}
-  .act h3{font-size:23px}
-  .act p{font-size:14px}
-  .act.a1{top:7%;left:8%}
-  .act.a2{top:44%;right:6%;left:auto}
-  .act.a3{bottom:22%;left:8%}
-}
-.flight .veil{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(64% 48% at 50% 50%,transparent 40%,rgba(5,6,10,.55) 100%)}
-
-/* ============ 3. download band ============ */
+/* ============ 2. download band ============ */
 .get{padding:clamp(84px,13vw,160px) 0 clamp(60px,8vw,100px);position:relative}
 .get::before{content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(52% 60% at 16% 26%,rgba(140,166,225,.09),transparent 70%)}
