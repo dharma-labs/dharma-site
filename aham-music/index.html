@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AHAM Music — a player for the songs you already own · DHARMA</title>
 <meta name="description" content="AHAM Music plays your own files: moods, synced lyrics, codec readouts, podcasts. Independent, open source, nothing uploaded. Download the APK directly.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="canonical" href="https://dharma-labs-apps.vercel.app/aham-music/">
 <meta property="og:title" content="AHAM Music — the music was already on your phone">
 <meta property="og:description" content="An independent open-source Android player. It reads your files and keeps them to itself.">
-<meta property="og:image" content="/assets/og.png">
+<meta property="og:image" content="https://dharma-labs-apps.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dharma-labs-apps.vercel.app/aham-music/">
 <meta property="og:type" content="website">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('dharma-theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,10 +28,7 @@
 
 <header class="hud">
   <a class="live" href="/" aria-label="DHARMA, home">
-    <svg class="mark-fly" viewBox="0 0 108 92" aria-hidden="true"><g fill="currentColor">
-      <path d="M52,34 C44,20 26,18 22,32 C18,46 34,54 52,52 Z"/><path d="M52,56 C42,58 36,70 42,76 C48,82 52,70 52,62 Z"/>
-      <path d="M56,34 C64,20 82,18 86,32 C90,46 74,54 56,52 Z"/><path d="M56,56 C66,58 72,70 66,76 C60,82 56,70 56,62 Z"/>
-    </g><path class="body" d="M52.4,26 h3.2 v54 h-3.2 z"/></svg>
+    <span class="mark-fly" aria-hidden="true"></span>
     DHARMA</a>
   <nav class="hud-nav" aria-label="This site">
     <a href="/aham/">AHAM</a>
@@ -76,7 +77,7 @@
   </div>
 
   <div class="wrap pond-copy">
-    <span class="mark" aria-hidden="true">अ</span>
+    <span class="mark" aria-hidden="true"></span>
     <p class="kick">AHAM MUSIC</p>
     <h1 class="display"><span>The music was</span><span class="l2">already yours.</span></h1>
     <p class="lede">It plays the songs already on your phone. Nothing has to leave it first.</p>

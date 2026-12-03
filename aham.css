@@ -73,6 +73,17 @@
     width:min(340px,100%);margin-inline:auto}
   .world-copy .cta .dl{justify-content:center}
 }
+/* landscape phones and short windows: the download must stay above the fold */
+@media (max-height:680px){
+  .world{padding-top:56px;padding-bottom:96px}
+  .world-copy .cta{margin-top:var(--s2)}
+}
+@media (max-height:480px){
+  .world{padding-top:28px;padding-bottom:44px}
+  .world-copy .display{font-size:clamp(28px,5.2vw,44px)}
+  .world-copy .lede{font-size:14.5px;max-width:46ch}
+  .scrollcue{display:none}
+}
 
 .scrollcue{
   position:absolute;left:50%;translate:-50% 0;bottom:clamp(34px,6vh,62px);z-index:8;
@@ -85,21 +96,11 @@
 @media (max-width:760px){.scrollcue{display:none}}
 
 /* ============ the butterfly ============ */
-.bfly{
-  position:absolute;z-index:7;width:var(--w,150px);height:auto;color:var(--accent);
-  left:var(--lx,72%);top:var(--ly,30%);
-  transform:translate(var(--ox,0px),var(--oy,0px)) translate(-50%,-50%) rotate(var(--rot,0deg));
-  will-change:transform;
-  filter:drop-shadow(0 0 9px rgba(214,228,255,.75)) drop-shadow(0 0 34px rgba(140,166,225,.42)) drop-shadow(0 0 80px rgba(110,127,184,.28));
-}
-.bfly .wing{transform-box:view-box;transform-origin:54px 46px;animation:flap 1.05s ease-in-out infinite}
-.bfly .wing.l{animation-delay:-.04s}
-@keyframes flap{0%,100%{transform:scaleX(1) skewY(0deg)}46%{transform:scaleX(.36) skewY(3.5deg)}}
-.bfly .body,.bfly .antenna{stroke:none}
-
-/* the hero insect gets a slow bob on top of its position */
-#heroFly{animation:bob 7.5s ease-in-out infinite}
-@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-16px}}
+/* Not a sprite on a keyframe any more: the hero insect is a winged body whose wings are a
+   spring lattice, integrated at 240 Hz, and it needs the whole sky to fly around in. The
+   canvas covers the world, sits under the headline and never takes a pointer event, so the
+   page still scrolls and the download button still works underneath it. */
+.bfly{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
 
 /* ============ 2. download band ============ */
 .get{padding:clamp(84px,13vw,160px) 0 clamp(60px,8vw,100px);position:relative}

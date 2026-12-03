@@ -1,5 +1,5 @@
 /* AHAM MUSIC — a glowing pond at night: flowers on the bank, the whole sky
-   reflected in the water. The page's one motion moment is the अ breathing. */
+   reflected in the water. The page's one motion moment is the insect breathing. */
 
 /* AHAM Music's own dark is the --bg token in styles.css, so the theme layer can move it. */
 
@@ -73,12 +73,16 @@
 }
 
 .pond-copy{position:relative;z-index:8;width:100%;max-width:min(900px,92%);margin-inline:auto}
-/* the first letter of the name, kept as the page's mark instead of a flower */
+/* the same insect the app icon uses, breathing instead of flying */
 .mark{
-  display:block;font-family:var(--deva);line-height:1;color:var(--accent);opacity:.9;
-  font-size:clamp(44px,5.6vw,76px);margin-bottom:var(--s3);
-  text-shadow:0 0 22px color-mix(in srgb,var(--accent) 60%,transparent),
-              0 0 74px color-mix(in srgb,var(--accent) 34%,transparent);
+  display:block;margin-inline:auto;line-height:1;color:var(--accent);opacity:.9;
+  width:clamp(44px,5.6vw,76px);height:clamp(44px,5.6vw,76px);
+  background-color:currentColor;
+  -webkit-mask:url(/assets/butterfly-solid.png) center/contain no-repeat;
+  mask:url(/assets/butterfly-solid.png) center/contain no-repeat;
+  margin-bottom:var(--s3);
+  filter:drop-shadow(0 0 22px color-mix(in srgb,var(--accent) 60%,transparent))
+         drop-shadow(0 0 74px color-mix(in srgb,var(--accent) 34%,transparent));
   animation:markglow 7s ease-in-out infinite alternate;
 }
 @keyframes markglow{from{opacity:.72;transform:scale(.99)}to{opacity:1;transform:scale(1.015)}}
@@ -94,6 +98,20 @@
   .pond-copy .cta{margin-top:var(--s3);flex-direction:column;align-items:stretch;
     width:min(340px,100%);margin-inline:auto}
   .pond-copy .cta .dl{justify-content:center}
+}
+/* landscape phones and short windows: the download must stay above the fold,
+   so the hero spends its height on the copy rather than on air */
+@media (max-height:680px){
+  .pond{padding-top:56px;padding-bottom:96px}
+  .mark{width:34px;height:34px;margin-bottom:10px}
+  .pond-copy .cta{margin-top:var(--s2)}
+}
+@media (max-height:480px){
+  .pond{padding-top:28px;padding-bottom:44px}
+  .mark{width:20px;height:20px;margin-bottom:4px}
+  .pond-copy .display{font-size:clamp(28px,5.2vw,44px)}
+  .pond-copy .lede{font-size:14.5px;max-width:46ch}
+  .scrollcue{display:none}
 }
 .scrollcue{position:absolute;left:50%;translate:-50% 0;bottom:clamp(34px,6vh,62px);z-index:8;
   display:flex;flex-direction:column;align-items:center;gap:12px;

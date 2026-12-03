@@ -47,11 +47,9 @@ html[data-theme="light"] .ridge.far{opacity:.9}
 html[data-theme="light"] .ridge.mid{opacity:.95}
 html[data-theme="light"] .mist{background:linear-gradient(180deg,transparent,rgba(255,255,255,.85) 45%,transparent)}
 html[data-theme="light"] .motes i{background:radial-gradient(circle,#FFFFFF,rgba(63,86,136,.30) 58%,transparent)}
-html[data-theme="light"] .bfly{
-  filter:drop-shadow(0 4px 10px rgba(44,66,112,.34)) drop-shadow(0 0 30px rgba(63,86,136,.18))}
-/* on a dawn sky the insect reads as shade, not as a filled silhouette */
-html[data-theme="light"] .bfly .wing{opacity:.6}
-html[data-theme="light"] .bfly .body{fill:var(--accent-hot)}
+/* the simulated insect re-inks itself from the theme attribute; the canvas only needs
+   its glow dialled back where the sky is morning paper rather than night */
+html[data-theme="light"] .bfly{opacity:.94}
 html[data-theme="light"] .page-aham .get::before{
   background:radial-gradient(52% 60% at 16% 26%,rgba(63,86,136,.10),transparent 70%)}
 
@@ -83,8 +81,8 @@ html[data-theme="light"] .water::after{
 html[data-theme="light"] .bank svg{filter:drop-shadow(0 6px 14px rgba(120,58,24,.26))}
 html[data-theme="light"] .petal-motes i{background:radial-gradient(circle,#FFFFFF,rgba(168,81,42,.35) 58%,transparent)}
 html[data-theme="light"] .mark{
-  text-shadow:0 0 18px color-mix(in srgb,var(--accent) 30%,transparent),
-              0 0 46px color-mix(in srgb,var(--accent) 14%,transparent)}
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 30%,transparent))
+         drop-shadow(0 0 46px color-mix(in srgb,var(--accent) 14%,transparent))}
 html[data-theme="light"] .page-music .get::before{
   background:radial-gradient(46% 56% at 84% 20%,rgba(168,81,42,.10),transparent 70%)}
 

@@ -47,11 +47,11 @@ The HUD is the same on all three pages: the insect and DHARMA at the left, the t
 ## Where the content comes from
 
 - Screenshots in `assets/` are the apps as they actually ship.
-- The butterfly is the path data from `ic_aham_mark.xml`; the lotus banks on the water are drawn for this page. Both doors carry the app's own mark: the butterfly for AHAM, the Devanagari अ for AHAM Music.
+- The butterfly is traced once from the artwork that ships as the app icon, into `assets/butterfly-solid.png` for the masks and `assets/butterfly.png` for the full drawing, and `butterfly.js` flies that same outline in the AHAM hero. Every mark on the site — the HUD, both doors, the music page's breathing insect, the favicon and the share card — is the one creature.
 - Download buttons point straight at the release assets, so one press starts the APK:
   `dharma-labs/ahamm` v0.8 and `dharma-labs/ahamusic` v1.0.0.
 - AHAM v0.8 is debug-signed. It is not hidden and it is not a paragraph — the file is called `AHAM-0.8-debug.apk`, and that is what the spec sheet prints.
-- `favicon.svg` is the same insect as the hero, drawn as four filled wings at a side angle rather than a top-down silhouette, so it still reads as one creature at 16px.
+- `favicon.png` and `assets/apple-touch-icon.png` are cut from the same trace, so the tab, the home screen and the hero agree.
 
 ## Privacy
 

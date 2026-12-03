@@ -115,14 +115,15 @@ button{font:inherit}
 }
 .hud a:hover{color:var(--bone)}
 .hud .live{display:inline-flex;align-items:center;gap:10px;color:var(--bone)}
-/* the site mark is the same insect as the hero and the favicon, shrunk to 24px,
-   so it loses the antennae and the wing veins — at this size they turn to mud */
-.mark-fly{width:24px;height:21px;flex:0 0 auto;color:var(--accent);
+/* the site mark is the insect from the hero, cut from the same drawing the app icon uses.
+   It is a mask rather than an <img> so it takes the accent of whichever page shows it */
+.mark-fly{width:26px;height:26px;flex:0 0 auto;background-color:currentColor;
+  -webkit-mask:url(/assets/butterfly-solid.png) center/contain no-repeat;
+  mask:url(/assets/butterfly-solid.png) center/contain no-repeat;
   filter:drop-shadow(0 0 7px rgba(var(--accent-rgb),.75)) drop-shadow(0 0 20px rgba(var(--accent-rgb),.3));
   transition:transform .5s var(--ease),filter .5s var(--ease)}
 .hud .live:hover .mark-fly{transform:translateY(-2px) rotate(-7deg);
   filter:drop-shadow(0 0 11px rgba(var(--accent-rgb),.95)) drop-shadow(0 0 28px rgba(var(--accent-rgb),.45))}
-.mark-fly .body{fill:var(--bone)}
 /* three destinations, held dead centre in the chrome on every page — the HUD's
    left and right halves differ in width between the gate and the app pages, so
    flex spacing would park it off-axis; the page you are on keeps the accent */
@@ -443,6 +444,13 @@ section{position:relative}
   .gate-cta .dl{justify-content:center}
   .gate-meta{font-size:10px;letter-spacing:.03em}
 }
+/* landscape phones: the nameplate shrinks so the two doors stay one glance away */
+@media (max-height:480px){
+  .gate{padding-top:34px;padding-bottom:34px}
+  .wordmark{margin:12px 0 14px;font-size:clamp(30px,6vw,54px)}
+  .gate .lede{font-size:14.5px;max-width:52ch}
+  .gate-cta{margin-top:var(--s2)}
+}
 
 /* Two doors. Each one carries a name, one line, one press — nothing else. */
 .doors{padding:clamp(30px,5vw,72px) 0 clamp(34px,5vw,64px)}
@@ -481,13 +489,13 @@ section{position:relative}
   filter:saturate(.9) brightness(.94);
   transition:transform .8s var(--ease),filter .6s var(--ease)}
 .door:hover .door-shot{transform:translateY(-7px);filter:none}
-.door-fly,.door-deva{color:var(--ac);opacity:.55;pointer-events:none;
+.door-fly{color:var(--ac);opacity:.55;pointer-events:none;
   filter:drop-shadow(0 0 13px rgba(var(--ac-rgb),.8));
   transition:opacity .6s,transform .8s var(--ease)}
-.door-fly{width:54px}
-.door-deva{font-family:var(--deva);font-size:clamp(42px,4.6vw,60px);line-height:1}
+.door-fly{width:clamp(42px,4.6vw,58px);height:clamp(42px,4.6vw,58px);background-color:currentColor;
+  -webkit-mask:url(/assets/butterfly-solid.png) center/contain no-repeat;
+  mask:url(/assets/butterfly-solid.png) center/contain no-repeat}
 .door:hover .door-fly{opacity:1;transform:translateY(-10px) rotate(-5deg)}
-.door:hover .door-deva{opacity:1;transform:scale(1.07)}
 
 .door-aham{--ac:#BFD2F2;--ac-rgb:191,210,242;--ac-hot:#F4F8FF}
 .door-aham .door-sky{background:

@@ -85,24 +85,4 @@
       });
     }, {passive: true});
   }
-
-  /* the hero insect drifts toward the pointer, loosely */
-  var fly = document.getElementById('heroFly'), world = document.getElementById('world');
-  if (fly && world && !reduce && matchMedia('(pointer:fine)').matches) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    world.addEventListener('pointermove', function(e){
-      var r = world.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - .5) * 90;
-      ty = ((e.clientY - r.top) / r.height - .5) * 60;
-      if (!raf) tick();
-    });
-    world.addEventListener('pointerleave', function(){ tx = 0; ty = 0; if (!raf) tick(); });
-    function tick(){
-      cx += (tx - cx) * .045; cy += (ty - cy) * .045;
-      fly.style.setProperty('--ox', cx.toFixed(1) + 'px');
-      fly.style.setProperty('--oy', cy.toFixed(1) + 'px');
-      fly.style.setProperty('--rot', (cx * .05).toFixed(2) + 'deg');
-      raf = (Math.abs(tx - cx) > .4 || Math.abs(ty - cy) > .4) ? requestAnimationFrame(tick) : null;
-    }
-  }
 })();
