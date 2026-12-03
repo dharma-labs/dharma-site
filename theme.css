@@ -121,8 +121,7 @@ html[data-theme="light"] .wordmark{font-weight:900;text-shadow:0 0 22px rgba(47,
 html[data-theme="light"] .door:hover{
   box-shadow:0 0 0 1px rgba(var(--ac-rgb),.5),0 44px 96px -58px rgba(24,36,60,.45),0 0 90px -55px rgba(var(--ac-rgb),.4)}
 html[data-theme="light"] .door-shot{filter:none;box-shadow:0 0 0 1px var(--hair),0 40px 80px -44px rgba(24,36,60,.4)}
-html[data-theme="light"] .door-fly,
-html[data-theme="light"] .door-deva{filter:drop-shadow(0 3px 9px rgba(var(--ac-rgb),.7));opacity:.7}
+html[data-theme="light"] .door-fly{filter:drop-shadow(0 3px 9px rgba(var(--ac-rgb),.7));opacity:.7}
 html[data-theme="light"] .door-aham{--ac:#3F5688;--ac-rgb:63,86,136;--ac-hot:#2C4270}
 html[data-theme="light"] .door-aham .door-sky{background:
   radial-gradient(90% 70% at 20% 100%,rgba(63,86,136,.16),transparent 62%),
