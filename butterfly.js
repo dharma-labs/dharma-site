@@ -1,4 +1,7 @@
-/* The AHAM hero insect: a winged body with real flight dynamics, not a sprite on a sine.
+/* The site's hero insect: a winged body with real flight dynamics, not a sprite on a sine.
+ *
+ * One file flies on both product pages; the canvas's data-palette picks its colours
+ * (aham is the blue, monarch the music page's ember) and its parent section is its sky.
  *
  * The wings are a spring lattice driven at the root, integrated at 240 Hz, and the lift they
  * actually produce is what holds the body up. Density and stroke tilt are calibrated once so
@@ -37,17 +40,34 @@
   var BASE_PITCH = 0.30;
 
   var PALETTES = {
-    dark: {
-      iridescenceShift: 46,
-      innerLight: [212, 232, 255], midPrimary: [104, 150, 232], midSecondary: [42, 62, 146],
-      outerMargin: [8, 12, 28], veinRgb: [6, 10, 26], spotRgb: [236, 246, 255], rimRgb: [150, 190, 255]
+    aham: {
+      dark: {
+        iridescenceShift: 46,
+        innerLight: [212, 232, 255], midPrimary: [104, 150, 232], midSecondary: [42, 62, 146],
+        outerMargin: [8, 12, 28], veinRgb: [6, 10, 26], spotRgb: [236, 246, 255], rimRgb: [150, 190, 255]
+      },
+      light: {
+        iridescenceShift: 34,
+        innerLight: [226, 240, 255], midPrimary: [78, 124, 214], midSecondary: [30, 48, 124],
+        outerMargin: [22, 28, 54], veinRgb: [16, 22, 46], spotRgb: [244, 250, 255], rimRgb: [70, 104, 180]
+      }
     },
-    light: {
-      iridescenceShift: 34,
-      innerLight: [226, 240, 255], midPrimary: [78, 124, 214], midSecondary: [30, 48, 124],
-      outerMargin: [22, 28, 54], veinRgb: [16, 22, 46], spotRgb: [244, 250, 255], rimRgb: [70, 104, 180]
+    // Nebula Monarch: the music page's own ember ramp, cream at the body out to a near-black
+    // wing edge, with the amber the app icon is struck in as the rim light.
+    monarch: {
+      dark: {
+        iridescenceShift: 62,
+        innerLight: [255, 238, 206], midPrimary: [246, 199, 154], midSecondary: [142, 75, 52],
+        outerMargin: [30, 14, 10], veinRgb: [26, 12, 8], spotRgb: [255, 246, 226], rimRgb: [251, 203, 91]
+      },
+      light: {
+        iridescenceShift: 44,
+        innerLight: [255, 231, 194], midPrimary: [236, 166, 106], midSecondary: [176, 96, 60],
+        outerMargin: [52, 24, 14], veinRgb: [42, 20, 12], spotRgb: [255, 248, 238], rimRgb: [200, 118, 44]
+      }
     }
   };
+  var PAL_SET = canvas.dataset.palette === 'monarch' ? PALETTES.monarch : PALETTES.aham;
 
   var width = 1, height = 1, dpr = 1, fov = 400, span = 120;
   var DISTANCE = 540;
@@ -500,7 +520,7 @@
   }
 
   function draw() {
-    var pal = PALETTES[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
+    var pal = PAL_SET[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'];
     var ex = rotateEuler({ x: 1, y: 0, z: 0 }, b.pitch, b.yaw, b.roll);
     var ey = rotateEuler({ x: 0, y: 1, z: 0 }, b.pitch, b.yaw, b.roll);
     var ez = rotateEuler({ x: 0, y: 0, z: 1 }, b.pitch, b.yaw, b.roll);

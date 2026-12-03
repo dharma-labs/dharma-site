@@ -95,13 +95,6 @@
 @keyframes cue{to{top:110%}}
 @media (max-width:760px){.scrollcue{display:none}}
 
-/* ============ the butterfly ============ */
-/* Not a sprite on a keyframe any more: the hero insect is a winged body whose wings are a
-   spring lattice, integrated at 240 Hz, and it needs the whole sky to fly around in. The
-   canvas covers the world, sits under the headline and never takes a pointer event, so the
-   page still scrolls and the download button still works underneath it. */
-.bfly{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
-
 /* ============ 2. download band ============ */
 .get{padding:clamp(84px,13vw,160px) 0 clamp(60px,8vw,100px);position:relative}
 .get::before{content:"";position:absolute;inset:0;z-index:-1;

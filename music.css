@@ -72,8 +72,9 @@
   100%{opacity:0;transform:translate3d(var(--dx,30px),-52vh,0)}
 }
 
-.pond-copy{position:relative;z-index:8;width:100%;max-width:min(900px,92%);margin-inline:auto}
-/* the same insect the app icon uses, breathing instead of flying */
+/* the insect flies over the bank and under the words */
+.bfly-pond{z-index:6}
+.pond-copy{position:relative;z-index:8;width:100%;max-width:min(900px,92%);margin-inline:auto}/* the same insect the app icon uses, breathing instead of flying */
 .mark{
   display:block;margin-inline:auto;line-height:1;color:var(--accent);opacity:.9;
   width:clamp(44px,5.6vw,76px);height:clamp(44px,5.6vw,76px);

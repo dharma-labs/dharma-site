@@ -398,6 +398,13 @@ section{position:relative}
   .rv{opacity:1;transform:none}
 }
 
+/* ================= the flying insect ================= */
+/* Not a sprite on a keyframe: the hero butterfly is a winged body whose wings are a spring
+   lattice, integrated at 240 Hz, and it needs the whole sky to fly around in. The canvas covers
+   its hero, sits under the headline and never takes a pointer event, so the page still scrolls
+   and the download button still works underneath it. Both product pages use it. */
+.bfly{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
+
 /* ================= HOME — the gate ================= */
 /* The black of the page is the desk. Everything you read sits on one sheet of
    glass lying on it: the sheet starts below the HUD, floats with a gap on all
